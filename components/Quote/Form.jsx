@@ -364,7 +364,7 @@ const QuoteForm = () => {
           )}
         </div>
         <h2 className='font-bold text-[22px] leading-tight text-white'>Get Your Free Moving Quote</h2>
-        <p className='text-slate-300 text-sm mt-1'>Transparent pricing • No hidden fees • Response within 30 minutes</p>
+        <p className='text-slate-300 text-sm mt-1'>Free quote • Transparent pricing</p>
         <div className='flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[12px] text-slate-200'>
           <span>IAM Member</span><span className='text-white/20'>|</span>
           <span>42,000+ Successful Moves</span><span className='text-white/20'>|</span>

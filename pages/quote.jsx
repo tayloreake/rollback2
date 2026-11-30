@@ -253,7 +253,7 @@ const Quote = () => {
   const seoData = getPageMetadata("quote", {
     location: 'Nairobi',
     customTitle: 'Get Free Moving Quote Nairobi | Professional Movers | Taylor Movers',
-    customDescription: 'Get your free moving quote for Nairobi, Kenya in under 5 minutes. Professional movers with transparent pricing. No hidden fees. Call +254 721 410 517 now!',
+    customDescription: 'Get your free moving quote for Nairobi, Kenya in under 5 minutes. Professional movers with transparent pricing. Call +254 721 410 517 now!',
     includeLocalBusiness: false,
     includeService: true
   })
@@ -281,7 +281,7 @@ const Quote = () => {
         <div className='max-w-[1200px] mx-auto px-4 py-12 md:py-16 text-center'>
           <p className='inline-block text-[11px] font-bold tracking-widest uppercase bg-white/10 text-white px-3 py-1.5 rounded-full border border-white/15 mb-4'>Nairobi&apos;s Trusted Movers Since 2008</p>
           <h1 className='text-white font-bold text-3xl md:text-5xl leading-tight'>Get Your Free Moving Quote in Minutes</h1>
-          <p className='text-slate-300 mt-3 max-w-2xl mx-auto'>IAM member • 42,000+ successful moves • 4.9★ on Google from 4,000+ reviews. Transparent pricing, fully insured crews.</p>
+          <p className='text-slate-300 mt-3 max-w-2xl mx-auto'>IAM member • 42,000+ successful moves • 4.9★ on Google from 4,000+ reviews. Transparent pricing.</p>
         </div>
       </div>
 

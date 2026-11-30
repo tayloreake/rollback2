@@ -8,7 +8,7 @@ import {
   FaCalendar,
   FaStar
 } from 'react-icons/fa'
-import { MOVES_COMPLETED, yearsInBusiness, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../lib/siteStats'
+import { MOVES_COMPLETED, DESTINATION_COUNTRIES, yearsInBusiness, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../lib/siteStats'
 
 // Stats Card Component (reused from home page)
 const StatsCard = ({ icon, number, label, suffix = "", delay = 0 }) => {
@@ -92,7 +92,7 @@ const SuccessStory = ({
   // Default stats from home page
   const defaultStats = [
     { icon: <FaUsers />, number: MOVES_COMPLETED, label: "successful moves", suffix: "+" },
-    { icon: <FaGlobe />, number: 38, label: "Destination Countries we have moved clients.", suffix: "" },
+    { icon: <FaGlobe />, number: DESTINATION_COUNTRIES, label: "Destination countries (completed moves)", suffix: "+" },
     { icon: <FaCalendar />, number: yearsInBusiness(), label: "Years - Established in 2008", suffix: "+" },
     { icon: <FaStar />, number: GOOGLE_RATING, label: `Google rating from ${GOOGLE_REVIEW_COUNT.toLocaleString('en-US')} reviews`, suffix: "/5" }
   ];

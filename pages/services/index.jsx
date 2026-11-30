@@ -260,7 +260,7 @@ const ServicesIndex = () => {
                   <MdSecurity className="text-3xl" />
                 </div>
                 <h3 className="font-bold text-2xl mb-3">Trusted & Reliable</h3>
-                <p className="text-white/90">Licensed, insured, and committed to safe handling of your belongings</p>
+                <p className="text-white/90">Committed to safe handling of your belongings</p>
               </div>
             </div>
             <div className="col-lg-4 mb-8">

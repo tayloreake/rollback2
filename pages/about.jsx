@@ -8,7 +8,7 @@ import imageUrlBuilder from "@sanity/image-url"
 import client from "../sanity/config/client-config"
 import Clients from "../components/homepage/Clients"
 import { getGoogleReviews } from "../lib/googleReviews"
-import { MOVES_COMPLETED, yearsInBusiness } from "../lib/siteStats"
+import { MOVES_COMPLETED, DESTINATION_COUNTRIES, yearsInBusiness } from "../lib/siteStats"
 import OrgJsonLd from "../components/SEO/OrgJsonLd"
 import { 
   FaHandshake, 
@@ -312,9 +312,9 @@ const About = ({ aboutPage, googleReviews }) => {
                 delay={0.4} 
               />
               <StatsCounter 
-                number={38} 
+                number={DESTINATION_COUNTRIES} 
                 label="Destination Countries" 
-                suffix="" 
+                suffix="+" 
                 delay={0.6} 
               />
             </motion.div>
@@ -416,7 +416,7 @@ const About = ({ aboutPage, googleReviews }) => {
                 <FaCheckCircle />
               </div>
               <h3 className="text-xl font-bold mb-4 text-white">Trustworthy</h3>
-              <p className="text-white/90">Licensed, insured, and reliable movers in Kenya you can count on.</p>
+              <p className="text-white/90">Reliable movers in Kenya you can count on.</p>
             </ModernCard>
             
             <ModernCard variant="glass" className="p-8 text-center">

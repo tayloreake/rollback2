@@ -161,7 +161,7 @@ const PetRelocation = ({ serviceSEO }) => {
             </div>
             <div className="flex items-center space-x-4 mb-8">
               <BsShield className="text-[#FF5000] text-2xl" />
-              <span className="text-gray-700">IATA-compliant and fully licensed</span>
+              <span className="text-gray-700">Support with airline and import requirements</span>
             </div>
             <QuoteModal quotebtn="orange" />
           </div>
