@@ -9,6 +9,7 @@ import client from "../sanity/config/client-config"
 import Clients from "../components/homepage/Clients"
 import { getGoogleReviews } from "../lib/googleReviews"
 import { MOVES_COMPLETED, yearsInBusiness } from "../lib/siteStats"
+import OrgJsonLd from "../components/SEO/OrgJsonLd"
 import { 
   FaHandshake, 
   FaTrophy, 
@@ -236,6 +237,7 @@ const About = ({ aboutPage, googleReviews }) => {
 
   return (
     <div className='w-full min-h-screen'>
+      <OrgJsonLd />
       <Head>
         <title>{seoData.title}</title>
         <meta name="description" content={seoData.description} />

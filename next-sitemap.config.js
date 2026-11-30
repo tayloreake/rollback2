@@ -1,4 +1,14 @@
 /** @type {import('next-sitemap').IConfig} */
+const { execSync } = require('child_process')
+const PAGE_FILES = { '/': 'pages/index.js' }
+function lastmodFor(path) {
+  try {
+    const f = PAGE_FILES[path] || `pages${path}.jsx`
+    const d = execSync(`git log -1 --format=%cI -- ${f}`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+    return d || undefined
+  } catch (e) { return undefined }
+}
+
 module.exports = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://taylorea.com",
   // robots.txt is maintained by hand in public/robots.txt. Letting next-sitemap
@@ -56,7 +66,8 @@ module.exports = {
       changefreq = 'monthly'
     }
 
-    // NOTE: no lastmod here — stamping every URL with "now" on each build
+    // lastmod = last git commit touching the page file (real change date, not build time).
+    // Previously omitted: stamping every URL with "now" on each build
     // makes Google recrawl everything pointlessly. next-sitemap omits
     // lastmod when autoLastmod is false (set below); server-sitemap.xml
     // carries real _updatedAt per blog post.
@@ -64,7 +75,7 @@ module.exports = {
       loc: path,
       changefreq,
       priority,
-      lastmod: undefined,
+      lastmod: lastmodFor(path),
     }
   },
   autoLastmod: false,

@@ -11,6 +11,7 @@ import { newEventId, getMetaContext } from '../utils/metaTracking'
 import { gtmPushLead } from '../utils/gtm'
 import AttributionHiddenFields from '../components/AttributionHiddenFields'
 import WhatsAppButton from '../components/WhatsAppButton'
+import OrgJsonLd from "../components/SEO/OrgJsonLd"
 
 // Split a "Full Name" input into Zoho's required First_Name / Last_Name pair.
 const splitName = (raw) => {
@@ -265,6 +266,7 @@ const Quote = () => {
 
   return (
     <div className='w-full bg-slate-50'>
+      <OrgJsonLd />
       <Head>
         <title>{seoData.title}</title>
         <meta name="description" content={seoData.description} />

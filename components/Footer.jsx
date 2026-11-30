@@ -326,7 +326,7 @@ const Footer = ({ caseStudies = [] }) => {
                   </div>
                 </a>
                 <a
-                  href='https://www.instagram.com/taylormoversea'
+                  href='https://www.instagram.com/taylormoverske'
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Taylor Movers on Instagram"
