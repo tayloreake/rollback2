@@ -1,4 +1,6 @@
 import { createClient } from "next-sanity"
+import { NOINDEX_POSTS } from "../../lib/noindexPosts"
+import { RETIRED_POSTS } from "../../lib/blogRedirects"
 import clientConfig from "../../sanity/config/client-config"
 
 // Serves /server-sitemap.xml (rewritten from /server-sitemap.xml in
@@ -21,7 +23,7 @@ export default async function handler(req, res) {
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
   const urls = (posts || [])
-    .filter((p) => p?.slug && /^[A-Za-z0-9_-]+$/.test(p.slug))
+    .filter((p) => p?.slug && /^[A-Za-z0-9_-]+$/.test(p.slug) && !NOINDEX_POSTS.includes(p.slug) && !RETIRED_POSTS[p.slug])
     .map(
       (p) =>
         `  <url><loc>${siteUrl}/blog/${esc(p.slug)}</loc>` +

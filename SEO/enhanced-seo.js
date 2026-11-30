@@ -160,10 +160,10 @@ export const generateOptimizedDescription = (page, location = 'Nairobi', service
     ],
     services: [
       `Complete moving services in ${location}, Kenya. Household, office, corporate & international relocations. Professional packing, storage & insurance. Get quote now!`,
-      `Professional moving solutions ${location} Kenya. From small apartments to large offices - we handle it all. Licensed, insured & experienced movers.`
+      `Professional moving solutions ${location} Kenya. From small apartments to large offices - we handle it all. Experienced movers.`
     ],
     quote: [
-      `Get your free moving quote for ${location}, Kenya in under 5 minutes. Professional movers with transparent pricing. No hidden fees. Call +254 721 410 517 now!`,
+      `Get your free moving quote for ${location}, Kenya in under 5 minutes. Professional movers with transparent pricing. Call +254 721 410 517 now!`,
       `Request free moving estimate ${location} Kenya. Professional movers offering competitive rates for household, office & international moves. Quote in minutes!`
     ],
     contact: [
@@ -184,7 +184,7 @@ export const generateOptimizedDescription = (page, location = 'Nairobi', service
         `Professional office relocation ${location} Kenya. Corporate moving experts handling everything from small offices to large enterprises. Weekend moves available.`
       ],
       'corporate-moving': [
-        `Corporate relocation specialists ${location}, Kenya. Large-scale business moves, employee relocations, project management. Trusted by 500+ companies. Quote now!`,
+        `Corporate relocation specialists ${location}, Kenya. Large-scale business moves, employee relocations, project management. Quote now!`,
         `Enterprise moving solutions ${location} Kenya. Professional corporate relocations with dedicated project managers. Minimize business disruption.`
       ],
       'warehousing-and-storage': [
@@ -193,12 +193,12 @@ export const generateOptimizedDescription = (page, location = 'Nairobi', service
       ],
       'piano-moving': [
         `Expert piano moving services in ${location} with specialized equipment and trained professionals. Safe transport for grand, upright, and digital pianos across Kenya.`,
-        `Professional piano movers in ${location} offering secure transport for all piano types. Fully insured with specialized equipment and experienced technicians.`,
+        `Professional piano movers in ${location} offering secure transport for all piano types. Specialized equipment and experienced technicians.`,
         `Specialized piano transport services in ${location} with expert handling, protective equipment, and professional tuning coordination.`
       ],
       'pet-relocation': [
         `Professional pet relocation services in ${location} with expert care and safe transport. Licensed pet movers serving all of Kenya with international options.`,
-        `Trusted pet moving services in ${location} offering stress-free relocation for dogs, cats, and exotic pets. Fully licensed and insured pet transport.`,
+        `Trusted pet moving services in ${location} offering stress-free relocation for dogs, cats, and exotic pets. Stress-free pet transport support.`,
         `Expert pet relocation in ${location} with veterinary partnerships, climate-controlled transport, and comprehensive care throughout the journey.`
       ],
       'packing-services': [
@@ -309,8 +309,8 @@ export const generateFAQData = (page, service = null) => {
       answer: "Yes, we provide all necessary packing materials including boxes, bubble wrap, packing paper, and protective covers. Our professional packers ensure your items are safely secured."
     },
     {
-      question: "Are you licensed and insured?",
-      answer: "Yes, Taylor Movers is fully licensed and insured. We carry comprehensive insurance to protect your belongings during the move, giving you complete peace of mind."
+      question: "What insurance applies to my move?",
+      answer: "Cover depends on the type of move. Ask for the policy terms in writing with your quote, including exclusions and how to make a claim."
     },
     {
       question: "How far in advance should I book?",

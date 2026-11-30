@@ -104,6 +104,7 @@ const Footer = ({ caseStudies = [] }) => {
               </h3>
               <div className='bg-white rounded-lg p-4 flex justify-center items-center'>
                 <div className='text-center'>
+                  <a href='https://iamovers.org' target='_blank' rel='noopener noreferrer'>
                   <Image
                     src='/assets/badges/iam-trusted-badge.png'
                     alt='IAM Trusted Moving Professional - International Association of Movers'
@@ -111,6 +112,7 @@ const Footer = ({ caseStudies = [] }) => {
                     height={180}
                     className='mx-auto hover-scale transition-transform duration-300'
                   />
+                  </a>
                   <p className='text-xs text-gray-600 mt-2'>Trusted Moving Professional</p>
                 </div>
               </div>
@@ -183,6 +185,12 @@ const Footer = ({ caseStudies = [] }) => {
                   <div className='flex items-center p-2 rounded-lg hover:bg-gray-100 transition-all duration-300 hover-scale group'>
                     <BsArrowRight size={16} className='mr-3 text-[#FF5000] group-hover:translate-x-1 transition-transform duration-300' />
                     <p className='text-gray-700 group-hover:text-[#FF5000] transition-colors duration-300'>Contact Us</p>
+                  </div>
+                </Link>
+                <Link prefetch={false} className="block" href='/resources'>
+                  <div className='flex items-center p-2 rounded-lg hover:bg-gray-100 transition-all duration-300 hover-scale group'>
+                    <BsArrowRight size={16} className='mr-3 text-[#FF5000] group-hover:translate-x-1 transition-transform duration-300' />
+                    <p className='text-gray-700 group-hover:text-[#FF5000] transition-colors duration-300'>Moving Resources</p>
                   </div>
                 </Link>
                 <Link prefetch={false} className="block" href='/jobs'>
@@ -326,7 +334,7 @@ const Footer = ({ caseStudies = [] }) => {
                   </div>
                 </a>
                 <a
-                  href='https://www.instagram.com/taylormoversea'
+                  href='https://www.instagram.com/taylormoverske'
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Taylor Movers on Instagram"

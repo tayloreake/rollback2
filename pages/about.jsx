@@ -7,6 +7,9 @@ import { getAboutData } from "../sanity/sanity-utils"
 import imageUrlBuilder from "@sanity/image-url"
 import client from "../sanity/config/client-config"
 import Clients from "../components/homepage/Clients"
+import { getGoogleReviews } from "../lib/googleReviews"
+import { MOVES_COMPLETED, DESTINATION_COUNTRIES, yearsInBusiness } from "../lib/siteStats"
+import OrgJsonLd from "../components/SEO/OrgJsonLd"
 import { 
   FaHandshake, 
   FaTrophy, 
@@ -90,7 +93,8 @@ const FeatureCard = ({ icon, title, description, delay = 0, className = '' }) =>
 
 // Simple Stats Counter Component
 const StatsCounter = ({ number, label, suffix = '', prefix = '', delay = 0 }) => {
-  const [count, setCount] = useState(0);
+  // Start at the final value so server HTML and crawlers never see "0+".
+  const [count, setCount] = useState(number);
 
   React.useEffect(() => {
     const timer = setTimeout(() => {
@@ -191,7 +195,7 @@ const ModernHero = ({ subtitle, title, description, primaryAction, secondaryActi
   );
 };
 
-const About = ({ aboutPage }) => {
+const About = ({ aboutPage, googleReviews }) => {
   const [data, setData] = useState(aboutPage && aboutPage[0] ? aboutPage[0] : {})
   const builder = imageUrlBuilder(client)
 
@@ -233,6 +237,7 @@ const About = ({ aboutPage }) => {
 
   return (
     <div className='w-full min-h-screen'>
+      <OrgJsonLd />
       <Head>
         <title>{seoData.title}</title>
         <meta name="description" content={seoData.description} />
@@ -275,7 +280,7 @@ const About = ({ aboutPage }) => {
                 Our Journey of Excellence
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Since 2008, we&apos;ve successfully completed over 40,000 moves for individuals, families, and businesses across Nairobi, Kenya, and internationally. Our extensive range of services includes household and office relocations, long-distance moves, corporate staff transfers, and international moves.
+                Since 2008, we&apos;ve successfully completed over 42,000 moves for individuals, families, and businesses across Nairobi, Kenya, and internationally. Our extensive range of services includes household and office relocations, long-distance moves, corporate staff transfers, and international moves.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
                 Taylor Movers also provides specialized services for valuable items like antiques and vehicles, along with secure storage and warehousing solutions. With nearly two decades of experience, our expert team is committed to delivering reliable, affordable, and secure moving solutions.
@@ -289,13 +294,13 @@ const About = ({ aboutPage }) => {
               className="grid grid-cols-2 gap-8"
             >
               <StatsCounter 
-                number={40000} 
+                number={MOVES_COMPLETED} 
                 label="Successful Moves" 
                 suffix="+" 
                 delay={0} 
               />
               <StatsCounter 
-                number={17} 
+                number={yearsInBusiness()} 
                 label="Years of Excellence" 
                 suffix="+" 
                 delay={0.2} 
@@ -307,9 +312,9 @@ const About = ({ aboutPage }) => {
                 delay={0.4} 
               />
               <StatsCounter 
-                number={38} 
+                number={DESTINATION_COUNTRIES} 
                 label="Destination Countries" 
-                suffix="" 
+                suffix="+" 
                 delay={0.6} 
               />
             </motion.div>
@@ -411,7 +416,7 @@ const About = ({ aboutPage }) => {
                 <FaCheckCircle />
               </div>
               <h3 className="text-xl font-bold mb-4 text-white">Trustworthy</h3>
-              <p className="text-white/90">Licensed, insured, and reliable movers in Kenya you can count on.</p>
+              <p className="text-white/90">Reliable movers in Kenya you can count on.</p>
             </ModernCard>
             
             <ModernCard variant="glass" className="p-8 text-center">
@@ -520,7 +525,7 @@ const About = ({ aboutPage }) => {
                   Experience You Can Trust
                 </h2>
                 <p className="text-lg text-gray-700 leading-relaxed">
-                  With over a decade and a half of proven expertise, our seasoned team has mastered the unique logistics and challenges of relocations in Nairobi and across Kenya. Since 2008, Taylor Movers has earned a reputation for operational excellence, making us the trusted partner for stress-free local and international moves.
+                  Our seasoned team has mastered the unique logistics and challenges of relocations in Nairobi and across Kenya. Since 2008, Taylor Movers has earned a reputation for operational excellence, making us the trusted partner for stress-free local and international moves.
                 </p>
               </div>
               
@@ -608,7 +613,7 @@ const About = ({ aboutPage }) => {
       </section>
 
       {/* Clients Section */}
-      <Clients content={data} urlFor={urlFor} />
+      <Clients content={data} urlFor={urlFor} googleReviews={googleReviews} />
     </div>
   )
 }
@@ -618,10 +623,12 @@ export default About
 export async function getStaticProps() {
   try {
     const aboutPage = await getAboutData()
+    const googleReviews = await getGoogleReviews()
     
     return {
       props: {
-        aboutPage: aboutPage || []
+        aboutPage: aboutPage || [],
+        googleReviews
       },
       revalidate: 60, // Revalidate every 60 seconds
     }
@@ -629,7 +636,8 @@ export async function getStaticProps() {
     console.error('Error fetching about data:', error)
     return {
       props: {
-        aboutPage: []
+        aboutPage: [],
+        googleReviews: null
       },
       revalidate: 60,
     }

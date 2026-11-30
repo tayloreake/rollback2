@@ -185,7 +185,7 @@ const OfficeRelocation = ({ serviceSEO }) => {
     service: 'office-relocation',
     canonicalPath: '/services/office',
     customTitle: 'Professional Office Relocation Services Nairobi | Taylor Movers Kenya',
-    customDescription: 'Expert office moving services in Nairobi & Kenya. ✓ Minimal downtime ✓ Secure handling ✓ Government & corporate moves ✓ 40,000+ successful moves. Call +254 721 410 517!',
+    customDescription: 'Expert office moving services in Nairobi & Kenya. ✓ Minimal downtime ✓ Secure handling ✓ Government & corporate moves ✓ 42,000+ successful moves. Call +254 721 410 517!',
     includeService: true,
     includeLocalBusiness: false
   })
@@ -228,8 +228,8 @@ const OfficeRelocation = ({ serviceSEO }) => {
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
               Relocating your office in Nairobi or across Kenya is more than a change of address—it's a critical 
               business move. Taylor Movers Kenya specializes in seamless office relocations, combining local expertise 
-              with global standards as members of the International Association of Movers. Since 2011, we've successfully 
-              completed over 40,000 moves, earning a reputation as one of Kenya's most trusted office moving companies.
+              with global standards as members of the International Association of Movers. Since 2008, we've successfully 
+              completed over 42,000 moves, earning a reputation as one of Kenya's most trusted office moving companies.
             </p>
             <div className="flex items-center space-x-4 mb-4">
               <BsGraphUp className="text-[#FF5000] text-2xl" />
@@ -241,7 +241,7 @@ const OfficeRelocation = ({ serviceSEO }) => {
             </div>
             <div className="flex items-center space-x-4 mb-8">
               <BsClock className="text-[#FF5000] text-2xl" />
-              <span className="text-gray-700 font-medium">Over 40,000 successful corporate moves</span>
+              <span className="text-gray-700 font-medium">Over 42,000 successful corporate moves</span>
             </div>
             <QuoteModal quotebtn="orange" />
           </div>

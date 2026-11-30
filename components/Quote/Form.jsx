@@ -65,10 +65,19 @@ const REFERRAL_OPTIONS = [
   "Referrals",
   "Social Media Pages",
   "Internet Search",
+  "AI Search (ChatGPT, Gemini, Perplexity, etc.)",
+  "Google Maps / Business Profile",
   "Door To Door Marketing",
   "Taylor Mover Trucks",
   "Previous Interactions",
 ];
+
+// Zoho's How_did_you_hear_about_us is a fixed picklist: send only values it accepts,
+// and carry the visitor's exact answer separately (GTM, notification email).
+const REFERRAL_TO_ZOHO = {
+  "AI Search (ChatGPT, Gemini, Perplexity, etc.)": "Internet Search",
+  "Google Maps / Business Profile": "Internet Search",
+};
 
 const QuoteForm = () => {
   // Memoize initial data to prevent re-creation
@@ -199,7 +208,8 @@ const QuoteForm = () => {
         moveType: formData.moveType,
         bedrooms: formData.bedrooms,
         moveDate: formData.moveDate,
-        referrals: formData.ref,
+        referrals: REFERRAL_TO_ZOHO[formData.ref] || formData.ref,
+        referralDetail: formData.ref,
         attribution: getFormAttribution(),
       };
 
@@ -354,10 +364,10 @@ const QuoteForm = () => {
           )}
         </div>
         <h2 className='font-bold text-[22px] leading-tight text-white'>Get Your Free Moving Quote</h2>
-        <p className='text-slate-300 text-sm mt-1'>Transparent pricing • No hidden fees • Response within 30 minutes</p>
+        <p className='text-slate-300 text-sm mt-1'>Free quote • Transparent pricing</p>
         <div className='flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[12px] text-slate-200'>
           <span>IAM Member</span><span className='text-white/20'>|</span>
-          <span>40,000+ Successful Moves</span><span className='text-white/20'>|</span>
+          <span>42,000+ Successful Moves</span><span className='text-white/20'>|</span>
           <span>4.9★ from 4,000+ reviews</span>
         </div>
         {hasPersistedData && (
@@ -457,7 +467,7 @@ const QuoteForm = () => {
         <button type='submit' onClick={(e) => { e.preventDefault(); if (formRef.current) { formRef.current.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); } }} disabled={isSubmitting} className='w-full bg-[#FF5000] text-white px-6 py-4 rounded-xl hover:bg-[#D94300] transition-all font-bold text-base disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_10px_25px_-8px_rgba(255,80,0,0.7)]'>
           {isSubmitting ? (<span className='flex items-center justify-center gap-2'><span className='animate-spin rounded-full h-5 w-5 border-b-2 border-white' />Submitting secure request…</span>) : (<span>Request My Free Quote →</span>)}
         </button>
-        <p className='text-center text-[12px] text-slate-500 mt-3'>🔒 Your details are encrypted & never shared. Prefer chat? <WhatsAppButton placement="quote-form" target='_blank' rel='noreferrer' className='font-semibold text-[#0B1B33] underline'>WhatsApp us</WhatsAppButton> • <a href='tel:+254721410517' className='font-semibold text-[#0B1B33] underline'>Call 0721 410 517</a></p>
+        <p className='text-center text-[12px] text-slate-500 mt-3'>🔒 Your details are encrypted & never shared. Prefer chat? <WhatsAppButton placement="quote-form" initialData={{ fullName: formData.fname, phoneNumber: formData.number, email: formData.email, location: formData.location, destination: formData.destination, moveType: formData.moveType, bedrooms: formData.bedrooms, moveDate: formData.moveDate }} target='_blank' rel='noreferrer' className='font-semibold text-[#0B1B33] underline'>WhatsApp us</WhatsAppButton> • <a href='tel:+254721410517' className='font-semibold text-[#0B1B33] underline'>Call 0721 410 517</a></p>
       </div>
     </div>
   )

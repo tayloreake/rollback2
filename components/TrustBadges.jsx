@@ -8,10 +8,12 @@ import {
   FaCalendar,
   FaStar
 } from 'react-icons/fa'
+import { MOVES_COMPLETED, DESTINATION_COUNTRIES, yearsInBusiness, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../lib/siteStats'
 
 // Stats Card Component (reused from home page)
 const StatsCard = ({ icon, number, label, suffix = "", delay = 0 }) => {
-  const [count, setCount] = useState(0);
+  // Start at the final value so server HTML and crawlers never see "0".
+  const [count, setCount] = useState(number);
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1
@@ -67,10 +69,10 @@ const StatsCard = ({ icon, number, label, suffix = "", delay = 0 }) => {
       
       <motion.div 
         className="text-3xl font-bold gradient-text mb-2"
-        animate={count > 0 ? { scale: [1, 1.2, 1] } : {}}
+        animate={{}}
         transition={{ duration: 0.3 }}
       >
-        {Math.floor(count).toLocaleString()}{suffix}
+        {Number.isInteger(number) ? Math.floor(count).toLocaleString() : number.toFixed(1)}{suffix}
       </motion.div>
       
       <p className="text-gray-600 font-medium text-sm">{label}</p>
@@ -89,10 +91,10 @@ const SuccessStory = ({
 
   // Default stats from home page
   const defaultStats = [
-    { icon: <FaUsers />, number: 40000, label: "successful moves", suffix: "+" },
-    { icon: <FaGlobe />, number: 38, label: "Destination Countries we have moved clients.", suffix: "" },
-    { icon: <FaCalendar />, number: 17, label: "Years - Established in 2008", suffix: "+" },
-    { icon: <FaStar />, number: 4.9, label: "Rating Google Reviews / 4,000+ Reviews", suffix: "/5" }
+    { icon: <FaUsers />, number: MOVES_COMPLETED, label: "successful moves", suffix: "+" },
+    { icon: <FaGlobe />, number: DESTINATION_COUNTRIES, label: "Destination countries (completed moves)", suffix: "+" },
+    { icon: <FaCalendar />, number: yearsInBusiness(), label: "Years - Established in 2008", suffix: "+" },
+    { icon: <FaStar />, number: GOOGLE_RATING, label: `Google rating from ${GOOGLE_REVIEW_COUNT.toLocaleString('en-US')} reviews`, suffix: "/5" }
   ];
 
   const stats = customStats || defaultStats;

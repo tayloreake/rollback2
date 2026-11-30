@@ -13,6 +13,7 @@ import {
   FaBoxes,
   FaGlobe
 } from 'react-icons/fa';
+import { yearsInBusiness } from '../../lib/siteStats'
 
 // Taylor Movers Background Images
 const taylorMoversImages = [
@@ -171,7 +172,7 @@ const FloatingParticle = ({ delay = 0, x = 0, y = 0, size = 4, shouldAnimate = t
 
 // Animated Rocket Component
 const AnimatedRocket = ({ clientCount, onCountComplete, shouldAnimate = true }) => {
-  const [displayCount, setDisplayCount] = useState(0);
+  const [displayCount, setDisplayCount] = useState(clientCount);
   const rocketControls = useAnimation();
 
   useEffect(() => {
@@ -319,7 +320,7 @@ const AnimatedRocket = ({ clientCount, onCountComplete, shouldAnimate = true }) 
 
 // Stats Card Component
 const StatsCard = ({ icon, number, label, delay = 0, suffix = "" }) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(number);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -371,7 +372,7 @@ const StatsCard = ({ icon, number, label, delay = 0, suffix = "" }) => {
         animate={count > 0 ? { scale: [1, 1.2, 1] } : {}}
         transition={{ duration: 0.3 }}
       >
-        {Math.floor(count).toLocaleString()}{suffix}
+        {Number.isInteger(number) ? Math.floor(count).toLocaleString() : number.toFixed(1)}{suffix}
       </motion.div>
       
       <p className="text-gray-600 font-medium text-sm">{label}</p>
@@ -391,7 +392,7 @@ export const EnhancedHero = ({
   clientCount = 5000,
   stats = [
     { icon: <FaUsers />, number: 5000, label: "Happy Customers", suffix: "+" },
-    { icon: <FaTruck />, number: 17, label: "Years Experience", suffix: "+" },
+    { icon: <FaTruck />, number: yearsInBusiness(), label: "Years Experience", suffix: "+" },
     { icon: <FaBoxes />, number: 50000, label: "Items Moved", suffix: "+" },
     { icon: <FaGlobe />, number: 25, label: "Countries Served", suffix: "+" }
   ]
@@ -489,10 +490,10 @@ export const EnhancedHero = ({
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3, duration: 0.8 }}
                 >
-                  <span className="block">Trusted</span>
+                  <span className="block">Trusted</span>{" "}
                   <span className="block text-yellow-400 drop-shadow-lg">
                     Professional
-                  </span>
+                  </span>{" "}
                   <span className="block">Movers</span>
                 </motion.h1>
                 

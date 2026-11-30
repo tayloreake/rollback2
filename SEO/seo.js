@@ -1,3 +1,5 @@
+import { FOUNDED_YEAR } from '../lib/siteStats'
+
 // Comprehensive SEO metadata generator
 const getPageMetadata = (pageName, options = {}) => {
   const {
@@ -59,8 +61,8 @@ const generateLocalBusinessData = () => {
     alternateName: 'Taylor Movers',
     url: 'https://taylorea.com',
     logo: 'https://taylorea.com/assets/General/logo.png',
-    description: 'Professional moving and relocation services in Kenya since 2008. Residential, office, and international moves with full insurance coverage.',
-    foundingDate: '2008',
+    description: 'Professional moving and relocation services in Kenya since 2008. Residential, office, and international moves.',
+    foundingDate: String(FOUNDED_YEAR),
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Nazarene Complex Suite 1, Central Church of the Nazarene',
@@ -69,7 +71,6 @@ const generateLocalBusinessData = () => {
     },
     telephone: '+254721410517',
     email: 'info@taylorea.com',
-    priceRange: '$$',
     geo: {
       '@type': 'GeoCoordinates',
       latitude: -1.3197,

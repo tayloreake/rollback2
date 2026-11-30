@@ -199,7 +199,7 @@ const LongDistanceMoving = ({ serviceSEO }) => {
     service: 'long-distance-moving',
     canonicalPath: '/services/long',
     customTitle: 'Professional Long-Distance Moving Services Kenya | Taylor Movers',
-    customDescription: 'Trusted long-distance consolidated moving services across Kenya and beyond. ✓ 40,000+ successful moves ✓ Expert handling ✓ 15+ years experience. Call +254 721 410 517!',
+    customDescription: 'Trusted long-distance consolidated moving services across Kenya and beyond. ✓ 42,000+ successful moves ✓ Expert handling ✓ Since 2008. Call +254 721 410 517!',
     includeService: true,
     includeLocalBusiness: false
   })
@@ -243,15 +243,15 @@ const LongDistanceMoving = ({ serviceSEO }) => {
               By combining shipments from multiple clients into one carefully managed trip, we significantly reduce transportation costs while maintaining the highest standards of care, security, and punctuality. Whether you need to move household items, office equipment, or personal effects across counties, our experienced team ensures every step is smooth, from pickup to delivery.
             </p>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              With over 15 years of expertise and more than 40,000 successful moves completed, Taylor Movers has built a reputation as Kenya's most trusted partner for long-distance relocation.
+              Since 2008, with more than 42,000 successful moves completed, Taylor Movers has built a reputation as Kenya's most trusted partner for long-distance relocation.
             </p>
             <div className="flex items-center space-x-4 mb-4">
               <BsCheckCircle className="text-[#FF5000] text-2xl" />
-              <span className="text-gray-700 font-medium">Over 40,000 successful moves completed</span>
+              <span className="text-gray-700 font-medium">Over 42,000 successful moves completed</span>
             </div>
             <div className="flex items-center space-x-4 mb-4">
               <BsShield className="text-[#FF5000] text-2xl" />
-              <span className="text-gray-700 font-medium">15+ years of expertise and reliability</span>
+              <span className="text-gray-700 font-medium">Serving Kenya since 2008</span>
             </div>
             <div className="flex items-center space-x-4 mb-8">
               <BsCurrencyDollar className="text-[#FF5000] text-2xl" />

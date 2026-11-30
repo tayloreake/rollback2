@@ -73,12 +73,6 @@ const AdvancedSEO = ({
           "longitude": localBusinessData.geo?.lng || "36.8172"
         },
         "openingHours": "Mo-Fr 08:00-18:00",
-        "priceRange": "$$",
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": "4000"
-        },
         "serviceArea": {
           "@type": "GeoCircle",
           "geoMidpoint": {

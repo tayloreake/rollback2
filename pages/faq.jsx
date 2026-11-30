@@ -5,6 +5,7 @@ import Jumbotron from "../components/jumbotron"
 import { FaChevronDown, FaChevronUp, FaSearch } from "react-icons/fa"
 import { getFaqs } from "../sanity/sanity-utils"
 import WhatsAppButton from "../components/WhatsAppButton"
+import { yearsInBusiness } from "../lib/siteStats"
 
 const FAQ = ({ faqs }) => {
   const [openQuestions, setOpenQuestions] = useState({})
@@ -23,33 +24,23 @@ const FAQ = ({ faqs }) => {
   const staticFaqs = useMemo(() => [
     {
       id: 1,
-      question: "Is your company registered and licensed to operate in Kenya?",
-      answer: "Yes, our moving company in Kenya is fully registered and licensed to provide professional moving services in Nairobi and across the country."
+      question: "Can I see your company registration and credentials?",
+      answer: "Yes. Contact our team and ask for our company details and association membership information before you book."
     },
     {
       id: 2,
       question: "How long has your company been in business?",
-      answer: "Taylor Movers Nairobi has been one of the leading moving companies in Nairobi Kenya since 2008. We have successfully executed over 40,000 residential and office relocations, including international moves to over 40 global destinations."
-    },
-    {
-      id: 3,
-      question: "Are your staff permanent employees, and are they trained?",
-      answer: "Yes, all our movers in Nairobi Kenya are permanent employees. Each staff member undergoes thorough training in packing, loading, safe lifting, professional customer service, and secure handling of personal belongings."
+      answer: "Taylor Movers Nairobi has been one of the leading moving companies in Nairobi Kenya since 2008. We have successfully executed over 42,000 residential and office relocations, including international moves to over 40 global destinations."
     },
     {
       id: 4,
-      question: "Do you have insurance coverage for my belongings during the move?",
-      answer: "Yes, our Nairobi movers provide comprehensive transit insurance coverage. We offer different levels of protection depending on your moving needs. Our liability covers loss or damage during transportation, ensuring peace of mind throughout your move."
+      question: "What insurance applies to my move?",
+      answer: "Cover depends on the type of move. Ask for the policy terms in writing with your quote, including exclusions and how to make a claim."
     },
     {
       id: 5,
       question: "Are you part of any recognized moving associations?",
       answer: "Yes, we are proud members of the International Association of Movers (IAM), aligning us with trusted moving companies in Kenya and globally."
-    },
-    {
-      id: 6,
-      question: "What measures do you have in place for security and risk management during transit?",
-      answer: "Our moving services in Nairobi include fully lockable and enclosed trucks. We perform background checks during staff recruitment and conduct regular performance reviews and training for all Kenya movers on professional standards and safety."
     },
     {
       id: 7,
@@ -392,7 +383,7 @@ Sea Freight: This is the most cost-effective option for a full household move. O
                       <div className="text-sm text-gray-600">Consultation</div>
                     </div>
                     <div className="animate-fade-in-up" style={{animationDelay: '0.4s'}}>
-                      <div className="text-2xl md:text-3xl font-bold text-[#FF5000] mb-1">17+</div>
+                      <div className="text-2xl md:text-3xl font-bold text-[#FF5000] mb-1">{yearsInBusiness()}+</div>
                       <div className="text-sm text-gray-600">Years Experience</div>
                     </div>
                   </div>

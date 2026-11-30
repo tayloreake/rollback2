@@ -42,7 +42,7 @@ const ServicesIndex = () => {
       link: '/services/home',
       features: ['Local & Long-distance', 'Professional Packing', 'Insurance Coverage', '24/7 Support'],
       gradient: 'from-[#FF5000] to-[#FF8A50]',
-      stats: '40,000+ Successful Moves'
+      stats: '42,000+ Successful Moves'
     },
     {
       id: 'office',
@@ -122,7 +122,7 @@ const ServicesIndex = () => {
   const seoData = getPageMetadata("services", {
     location: 'Nairobi',
     customTitle: 'Professional Moving Services Nairobi Kenya | Taylor Movers',
-    customDescription: 'Complete moving services in Nairobi & Kenya. ✓ Residential ✓ Office ✓ International ✓ Storage ✓ Specialized services. 40,000+ successful moves. Call +254 721 410 517!',
+    customDescription: 'Complete moving services in Nairobi & Kenya. ✓ Residential ✓ Office ✓ International ✓ Storage ✓ Specialized services. 42,000+ successful moves. Call +254 721 410 517!',
     includeLocalBusiness: true,
     includeService: false
   })
@@ -165,7 +165,7 @@ const ServicesIndex = () => {
           <p className="text-xl text-gray-600 max-w-4xl mx-auto mb-8 leading-relaxed">
             From residential moves to international relocations, Taylor Movers Kenya provides 
             comprehensive, professional moving services tailored to your specific needs. 
-            With over 40,000 successful moves, we're Kenya's most trusted moving company.
+            With over 42,000 successful moves, we're Kenya's most trusted moving company.
           </p>
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <a 
@@ -247,10 +247,10 @@ const ServicesIndex = () => {
         <div className="container">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-white mb-4">
-              Why 40,000+ Successful Moves Choose Taylor Movers
+              Why 42,000+ Successful Moves Choose Taylor Movers
             </h2>
             <p className="text-xl text-white/90 max-w-3xl mx-auto">
-              Three decades of excellence in moving and relocation services
+              Moving and relocation services in Kenya since 2008
             </p>
           </div>
           <div className="row">
@@ -260,7 +260,7 @@ const ServicesIndex = () => {
                   <MdSecurity className="text-3xl" />
                 </div>
                 <h3 className="font-bold text-2xl mb-3">Trusted & Reliable</h3>
-                <p className="text-white/90">Licensed, insured, and committed to safe handling of your belongings</p>
+                <p className="text-white/90">Committed to safe handling of your belongings</p>
               </div>
             </div>
             <div className="col-lg-4 mb-8">

@@ -396,7 +396,7 @@ export async function syncQuoteToZoho(quote = {}, attribution = {}) {
       // Zoho leaves this null on API-created leads, which hides them from
       // status-filtered views ("My Open Leads" etc.).
       Lead_Status: "Not Contacted",
-      ...attributionRecord(attribution, quote.referrals || quote.ref || "", {
+      ...attributionRecord(attribution, quote.referralDetail || quote.referrals || quote.ref || "", {
         name: "Quote Form",
         id: "quote",
       }),

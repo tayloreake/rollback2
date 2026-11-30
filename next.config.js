@@ -90,6 +90,13 @@ const nextConfig = {
       { source: '/enhanced-home', destination: '/', permanent: true },
       { source: '/enhanced-home-backup', destination: '/', permanent: true },
       { source: '/index-old-backup', destination: '/', permanent: true },
+      // Duplicate production host is indexed by Google (no canonical): fold it into the main domain.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'taylor-web.vercel.app' }],
+        destination: 'https://taylorea.com/:path*',
+        permanent: true,
+      },
       {
         source: '/:path*',
         has: [{ type: 'host', value: 'www.taylorea.com' }],

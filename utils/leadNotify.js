@@ -15,6 +15,7 @@ export async function verifyRecaptcha(token) {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ secret, response: String(token || "") }).toString(),
+      signal: typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(10000) : undefined,
     })
     const data = await response.json()
     return {
@@ -59,7 +60,9 @@ export function splitFullName(raw, max = 80) {
 // Last_Name, so we split here instead of rejecting an otherwise valid lead.
 export function validateQuoteData(quoteData) {
   if (!quoteData || typeof quoteData !== "object") return { ok: false, error: "Missing quote data" }
-  const phoneOk = /^\+?\d[\d\s-]{7,15}$/.test(String(quoteData.phoneNumber || "").trim())
+  const rawPhone = String(quoteData.phoneNumber || "").trim()
+  const phoneDigits = rawPhone.replace(/\D/g, "")
+  const phoneOk = /^\+?\d[\d\s-]{7,15}$/.test(rawPhone) && phoneDigits.length >= 7 && phoneDigits.length <= 15
   if (!phoneOk) return { ok: false, error: "Invalid phone number" }
 
   let firstName = String(quoteData.firstName || "").trim()
@@ -82,7 +85,7 @@ export function validateQuoteData(quoteData) {
   quoteData.lastName = lastName.slice(0, 80)
   if (typeof quoteData.email === "string") quoteData.email = quoteData.email.trim().slice(0, 120)
   // Clamp free-text fields so the SAME bounded values feed CRM, SMS and email.
-  for (const [k, max] of [["location", 255], ["destination", 255], ["moveType", 100], ["bedrooms", 100], ["moveDate", 50], ["referrals", 100], ["ref", 100]]) {
+  for (const [k, max] of [["location", 255], ["destination", 255], ["moveType", 100], ["bedrooms", 100], ["moveDate", 50], ["referrals", 100], ["referralDetail", 100], ["ref", 100]]) {
     if (quoteData[k] !== undefined) quoteData[k] = String(quoteData[k] ?? "").trim().slice(0, max)
   }
 
@@ -105,7 +108,7 @@ export function buildQuoteMessage(q = {}) {
     `Move Date: ${q.moveDate || ""}`,
     `From: ${q.location || ""}`,
     `To: ${q.destination || ""}`,
-    `How did you hear about us: ${q.referrals || q.ref || ""}`,
+    `How did you hear about us: ${q.referralDetail || q.referrals || q.ref || ""}`,
   ].join("\n")
 }
 

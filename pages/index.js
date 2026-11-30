@@ -63,6 +63,7 @@ import {
   StaggerContainer, 
   StaggerItem 
 } from '../components/modern/PageTransitions';
+import { MOVES_COMPLETED, DESTINATION_COUNTRIES, yearsInBusiness, GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../lib/siteStats'
 
 export default function Home({ landingPage, reviews, clients, clientCategories, siteLogos, landingAbout, landingServices, caseStudies }) {
   const builder = imageUrlBuilder(client)
@@ -219,12 +220,12 @@ export default function Home({ landingPage, reviews, clients, clientCategories, 
           secondaryButtonText="Learn More"
           onPrimaryClick={handleGetQuote}
           onSecondaryClick={handleLearnMore}
-          clientCount={40000}
+          clientCount={MOVES_COMPLETED}
           stats={[
-            { icon: <FaUsers />, number: 40000, label: "successful moves", suffix: "+" },
-            { icon: <FaGlobe />, number: 38, label: "Destination Countries we have moved clients.", suffix: "" },
-            { icon: <FaCalendar />, number: 17, label: "Years - Established in 2008", suffix: "+" },
-            { icon: <FaStar />, number: 4.9, label: "Rating Google Reviews / 4,000+ Reviews", suffix: "/5" }
+            { icon: <FaUsers />, number: MOVES_COMPLETED, label: "successful moves", suffix: "+" },
+            { icon: <FaGlobe />, number: DESTINATION_COUNTRIES, label: "Destination countries (completed moves)", suffix: "+" },
+            { icon: <FaCalendar />, number: yearsInBusiness(), label: "Years - Established in 2008", suffix: "+" },
+            { icon: <FaStar />, number: GOOGLE_RATING, label: `Google rating from ${GOOGLE_REVIEW_COUNT.toLocaleString('en-US')} reviews`, suffix: "/5" }
           ]}
         />
       </div>

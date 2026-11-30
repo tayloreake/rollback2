@@ -47,7 +47,7 @@ const InternationalMoving = ({ serviceSEO }) => {
     {
       icon: <RiShieldCheckFill className="text-[#FF5000] text-4xl" />,
       title: "Trusted & Experienced",
-      description: "Over a decade of experience with international standards ensures your belongings are handled safely and securely throughout the entire global relocation process."
+      description: "Experience since 2008 with international standards ensures your belongings are handled safely and securely throughout the entire global relocation process."
     },
     {
       icon: <RiCustomerService2Fill className="text-[#FF5000] text-4xl" />,
@@ -156,7 +156,7 @@ const InternationalMoving = ({ serviceSEO }) => {
     "Customs clearance assistance",
     "Door-to-door delivery",
     "Full packing & unpacking",
-    "International insurance",
+    "Transit insurance (policy terms on request)",
     "Real-time shipment tracking"
   ]
 
@@ -278,7 +278,7 @@ const InternationalMoving = ({ serviceSEO }) => {
             </div>
             <div className="flex items-center space-x-4 mb-4">
               <BsShield className="text-[#FF5000] text-2xl" />
-              <span className="text-gray-700 font-medium">Full international insurance coverage</span>
+              <span className="text-gray-700 font-medium">Insurance for international moves (policy terms on request)</span>
             </div>
             <div className="flex items-center space-x-4 mb-8">
               <BsMap className="text-[#FF5000] text-2xl" />

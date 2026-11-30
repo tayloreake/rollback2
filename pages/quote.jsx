@@ -11,6 +11,7 @@ import { newEventId, getMetaContext } from '../utils/metaTracking'
 import { gtmPushLead } from '../utils/gtm'
 import AttributionHiddenFields from '../components/AttributionHiddenFields'
 import WhatsAppButton from '../components/WhatsAppButton'
+import OrgJsonLd from "../components/SEO/OrgJsonLd"
 
 // Split a "Full Name" input into Zoho's required First_Name / Last_Name pair.
 const splitName = (raw) => {
@@ -252,7 +253,7 @@ const Quote = () => {
   const seoData = getPageMetadata("quote", {
     location: 'Nairobi',
     customTitle: 'Get Free Moving Quote Nairobi | Professional Movers | Taylor Movers',
-    customDescription: 'Get your free moving quote for Nairobi, Kenya in under 5 minutes. Professional movers with transparent pricing. No hidden fees. Call +254 721 410 517 now!',
+    customDescription: 'Get your free moving quote for Nairobi, Kenya in under 5 minutes. Professional movers with transparent pricing. Call +254 721 410 517 now!',
     includeLocalBusiness: false,
     includeService: true
   })
@@ -265,6 +266,7 @@ const Quote = () => {
 
   return (
     <div className='w-full bg-slate-50'>
+      <OrgJsonLd />
       <Head>
         <title>{seoData.title}</title>
         <meta name="description" content={seoData.description} />
@@ -279,7 +281,7 @@ const Quote = () => {
         <div className='max-w-[1200px] mx-auto px-4 py-12 md:py-16 text-center'>
           <p className='inline-block text-[11px] font-bold tracking-widest uppercase bg-white/10 text-white px-3 py-1.5 rounded-full border border-white/15 mb-4'>Nairobi&apos;s Trusted Movers Since 2008</p>
           <h1 className='text-white font-bold text-3xl md:text-5xl leading-tight'>Get Your Free Moving Quote in Minutes</h1>
-          <p className='text-slate-300 mt-3 max-w-2xl mx-auto'>IAM member • 40,000+ successful moves • 4.9★ from 4,000+ verified reviews. Transparent pricing, fully insured crews.</p>
+          <p className='text-slate-300 mt-3 max-w-2xl mx-auto'>IAM member • 42,000+ successful moves • 4.9★ on Google from 4,000+ reviews. Transparent pricing.</p>
         </div>
       </div>
 
@@ -290,7 +292,7 @@ const Quote = () => {
               <h2 className='font-bold text-xl text-slate-900'>Request a Quotation</h2>
               <p className='text-sm text-slate-500'>We reply within 30 minutes during business hours (7am–7pm EAT).</p>
             </div>
-            <div className='flex gap-2 text-[12px]'><WhatsAppButton placement="quote-page" target='_blank' rel='noreferrer' className='px-3 py-2 rounded-lg bg-green-600 text-white font-semibold'>WhatsApp</WhatsAppButton><a href='tel:+254721410517' className='px-3 py-2 rounded-lg bg-slate-900 text-white font-semibold'>Call Sales</a></div>
+            <div className='flex gap-2 text-[12px]'><WhatsAppButton placement="quote-page" initialData={{ fullName: fname, phoneNumber: number, email, location, destination, moveType, bedrooms, moveDate }} target='_blank' rel='noreferrer' className='px-3 py-2 rounded-lg bg-green-600 text-white font-semibold'>WhatsApp</WhatsAppButton><a href='tel:+254721410517' className='px-3 py-2 rounded-lg bg-slate-900 text-white font-semibold'>Call Sales</a></div>
           </div>
           <form onSubmit={handleSubmit} className='px-6 md:px-8 py-6 grid md:grid-cols-2 gap-5'>
             {trap}
@@ -315,7 +317,7 @@ const Quote = () => {
           </form>
         </div>
         <aside className='flex flex-col gap-4'>
-          <div className='bg-[#0B1B33] text-white rounded-2xl p-6'><h3 className='font-bold text-lg mb-2'>Why 40,000+ customers chose Taylor</h3><ul className='text-sm text-slate-200 space-y-2'><li>✓ IAM-certified crews & full insurance</li><li>✓ Same-day Nairobi surveys</li><li>✓ Corporate, embassy & international experts</li><li>✓ Secure storage in Emerald Business Park</li></ul><div className='mt-4 text-sm'><p className='text-slate-300'>Prefer to talk?</p><p className='font-bold text-lg'>0721 410 517</p><p className='text-slate-300 text-sm'>sales@taylorea.com</p></div></div>
+          <div className='bg-[#0B1B33] text-white rounded-2xl p-6'><h3 className='font-bold text-lg mb-2'>Why 42,000+ customers chose Taylor</h3><ul className='text-sm text-slate-200 space-y-2'><li>✓ IAM-certified crews & full insurance</li><li>✓ Same-day Nairobi surveys</li><li>✓ Corporate, embassy & international experts</li><li>✓ Secure storage in Emerald Business Park</li></ul><div className='mt-4 text-sm'><p className='text-slate-300'>Prefer to talk?</p><p className='font-bold text-lg'>0721 410 517</p><p className='text-slate-300 text-sm'>sales@taylorea.com</p></div></div>
           <div className='bg-white rounded-2xl border p-6'><h3 className='font-bold mb-2'>How it works</h3><ol className='text-sm text-slate-600 space-y-2'><li><b>1.</b> Submit in 60 seconds</li><li><b>2.</b> Free survey & fixed quote</li><li><b>3.</b> Professional move day</li></ol></div>
         </aside>
       </div>

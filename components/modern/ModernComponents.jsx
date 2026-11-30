@@ -378,8 +378,8 @@ export const StatsCounter = ({
   icon = null,
   animationDuration = 2 
 }) => {
-  const [count, setCount] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
+  const [count, setCount] = useState(value);
+  const [hasAnimated, setHasAnimated] = useState(true);
 
   React.useEffect(() => {
     if (!hasAnimated) {

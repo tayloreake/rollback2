@@ -123,7 +123,6 @@ export const getLocalBusinessStructuredData = () => {
       "longitude": 36.8219
     },
     "openingHours": "Mo-Sa 08:00-18:00",
-    "priceRange": "$$",
     "serviceArea": {
       "@type": "State",
       "name": "Kenya"

@@ -12,6 +12,8 @@ import ErrorBoundary from "../../components/Blog/ErrorBoundary"
 import { BsCalendar, BsHeart, BsBookmark, BsShare, BsArrowLeft } from "react-icons/bs"
 import Link from "next/link"
 import Head from "next/head"
+import { NOINDEX_POSTS } from "../../lib/noindexPosts"
+import { SLUG_RENAMES, RETIRED_POSTS } from "../../lib/blogRedirects"
 import { formatDate } from "../../utils/formatDate"
 import { BlogThemeProvider, useBlogTheme } from "../../contexts/BlogThemeContext"
 
@@ -158,6 +160,7 @@ const BlogPostContent = ({ blog }) => {
         <title>{blog?.metaTitle || blog?.blogTitle || 'Blog Post'}</title>
         <meta name="description" content={blog?.metaDescription || blog?.blogExcerpt || ''} />
         <link rel="canonical" href={`https://taylorea.com/blog/${blog?.slug?.current || ''}`} />
+        {NOINDEX_POSTS.includes(blog?.slug?.current) && <meta name="robots" content="noindex, follow" />}
         <meta property="og:title" content={blog?.metaTitle || blog?.blogTitle || 'Blog Post'} />
         <meta property="og:description" content={blog?.metaDescription || blog?.blogExcerpt || ''} />
         {blog?.blogImage && safeImageUrl(blog.blogImage) && (
@@ -309,9 +312,18 @@ export async function getServerSideProps(context) {
     return { notFound: true }
   }
 
+  if (RETIRED_POSTS[slug]) {
+    return { redirect: { destination: RETIRED_POSTS[slug], permanent: true } }
+  }
+
   try {
     const blog = await getBlog(slug)
-    
+
+    // Renamed slug: once Sanity has the new slug the old one resolves to nothing -> 301 to the new URL.
+    if (!blog && SLUG_RENAMES[slug]) {
+      return { redirect: { destination: `/blog/${SLUG_RENAMES[slug]}`, permanent: true } }
+    }
+
     // If blog is not found, return null
     if (!blog) {
       // Real 404 (not a 200 "not found" page) so Google drops dead URLs.
