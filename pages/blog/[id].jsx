@@ -13,6 +13,7 @@ import { BsCalendar, BsHeart, BsBookmark, BsShare, BsArrowLeft } from "react-ico
 import Link from "next/link"
 import Head from "next/head"
 import { NOINDEX_POSTS } from "../../lib/noindexPosts"
+import { SLUG_RENAMES, RETIRED_POSTS } from "../../lib/blogRedirects"
 import { formatDate } from "../../utils/formatDate"
 import { BlogThemeProvider, useBlogTheme } from "../../contexts/BlogThemeContext"
 
@@ -311,9 +312,18 @@ export async function getServerSideProps(context) {
     return { notFound: true }
   }
 
+  if (RETIRED_POSTS[slug]) {
+    return { redirect: { destination: RETIRED_POSTS[slug], permanent: true } }
+  }
+
   try {
     const blog = await getBlog(slug)
-    
+
+    // Renamed slug: once Sanity has the new slug the old one resolves to nothing -> 301 to the new URL.
+    if (!blog && SLUG_RENAMES[slug]) {
+      return { redirect: { destination: `/blog/${SLUG_RENAMES[slug]}`, permanent: true } }
+    }
+
     // If blog is not found, return null
     if (!blog) {
       // Real 404 (not a 200 "not found" page) so Google drops dead URLs.
