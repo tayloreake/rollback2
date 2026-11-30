@@ -85,7 +85,7 @@ export function validateQuoteData(quoteData) {
   quoteData.lastName = lastName.slice(0, 80)
   if (typeof quoteData.email === "string") quoteData.email = quoteData.email.trim().slice(0, 120)
   // Clamp free-text fields so the SAME bounded values feed CRM, SMS and email.
-  for (const [k, max] of [["location", 255], ["destination", 255], ["moveType", 100], ["bedrooms", 100], ["moveDate", 50], ["referrals", 100], ["ref", 100]]) {
+  for (const [k, max] of [["location", 255], ["destination", 255], ["moveType", 100], ["bedrooms", 100], ["moveDate", 50], ["referrals", 100], ["referralDetail", 100], ["ref", 100]]) {
     if (quoteData[k] !== undefined) quoteData[k] = String(quoteData[k] ?? "").trim().slice(0, max)
   }
 
@@ -108,7 +108,7 @@ export function buildQuoteMessage(q = {}) {
     `Move Date: ${q.moveDate || ""}`,
     `From: ${q.location || ""}`,
     `To: ${q.destination || ""}`,
-    `How did you hear about us: ${q.referrals || q.ref || ""}`,
+    `How did you hear about us: ${q.referralDetail || q.referrals || q.ref || ""}`,
   ].join("\n")
 }
 

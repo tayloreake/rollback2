@@ -65,10 +65,19 @@ const REFERRAL_OPTIONS = [
   "Referrals",
   "Social Media Pages",
   "Internet Search",
+  "AI Search (ChatGPT, Gemini, Perplexity, etc.)",
+  "Google Maps / Business Profile",
   "Door To Door Marketing",
   "Taylor Mover Trucks",
   "Previous Interactions",
 ];
+
+// Zoho's How_did_you_hear_about_us is a fixed picklist: send only values it accepts,
+// and carry the visitor's exact answer separately (GTM, notification email).
+const REFERRAL_TO_ZOHO = {
+  "AI Search (ChatGPT, Gemini, Perplexity, etc.)": "Internet Search",
+  "Google Maps / Business Profile": "Internet Search",
+};
 
 const QuoteForm = () => {
   // Memoize initial data to prevent re-creation
@@ -199,7 +208,8 @@ const QuoteForm = () => {
         moveType: formData.moveType,
         bedrooms: formData.bedrooms,
         moveDate: formData.moveDate,
-        referrals: formData.ref,
+        referrals: REFERRAL_TO_ZOHO[formData.ref] || formData.ref,
+        referralDetail: formData.ref,
         attribution: getFormAttribution(),
       };
 
