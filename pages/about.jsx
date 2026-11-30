@@ -280,7 +280,7 @@ const About = ({ aboutPage, googleReviews }) => {
                 Our Journey of Excellence
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Since 2008, we&apos;ve successfully completed over 48,000 moves for individuals, families, and businesses across Nairobi, Kenya, and internationally. Our extensive range of services includes household and office relocations, long-distance moves, corporate staff transfers, and international moves.
+                Since 2008, we&apos;ve successfully completed over 42,000 moves for individuals, families, and businesses across Nairobi, Kenya, and internationally. Our extensive range of services includes household and office relocations, long-distance moves, corporate staff transfers, and international moves.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
                 Taylor Movers also provides specialized services for valuable items like antiques and vehicles, along with secure storage and warehousing solutions. With nearly two decades of experience, our expert team is committed to delivering reliable, affordable, and secure moving solutions.

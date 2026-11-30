@@ -17,8 +17,8 @@ if (APPLY && !process.env.SANITY_WRITE_TOKEN) { console.error('SANITY_WRITE_TOKE
 
 // Figures must match lib/siteStats.js (owner-confirmed 30 Nov 2026; founding year 2008).
 const TEXT_RULES = [
-  [/over 40,000 (successful )?moves/g, 'over 48,000 $1moves'],
-  [/Since 2011,/g, 'Since 2008,'],
+  [/over 40,000 (successful )?moves/g, 'over 42,000 $1moves'],
+  [/Since 2011/g, "Since 2008"],
   [/backed by over a decade of trusted service/g, 'backed by trusted service since 2008'],
   [/With decades of experience,/g, 'Since 2008,'],
   [/we delivered 100% damage-free results/g, 'we delivered the move with no damage reported'],

@@ -30,7 +30,7 @@ const FAQ = ({ faqs }) => {
     {
       id: 2,
       question: "How long has your company been in business?",
-      answer: "Taylor Movers Nairobi has been one of the leading moving companies in Nairobi Kenya since 2008. We have successfully executed over 48,000 residential and office relocations, including international moves to over 40 global destinations."
+      answer: "Taylor Movers Nairobi has been one of the leading moving companies in Nairobi Kenya since 2008. We have successfully executed over 42,000 residential and office relocations, including international moves to over 40 global destinations."
     },
     {
       id: 3,

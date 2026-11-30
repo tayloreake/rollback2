@@ -367,7 +367,7 @@ const QuoteForm = () => {
         <p className='text-slate-300 text-sm mt-1'>Transparent pricing • No hidden fees • Response within 30 minutes</p>
         <div className='flex flex-wrap items-center gap-x-4 gap-y-1 mt-3 text-[12px] text-slate-200'>
           <span>IAM Member</span><span className='text-white/20'>|</span>
-          <span>48,000+ Successful Moves</span><span className='text-white/20'>|</span>
+          <span>42,000+ Successful Moves</span><span className='text-white/20'>|</span>
           <span>4.9★ from 4,000+ reviews</span>
         </div>
         {hasPersistedData && (
