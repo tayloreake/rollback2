@@ -37,7 +37,7 @@ const ResidentialMoving = ({ serviceSEO }) => {
     {
       icon: <MdSecurity className="text-[#FF5000] text-4xl" />,
       title: "Trustworthy",
-      description: "With over a decade of proven experience, we've built a reputation as one of Kenya's most reliable moving companies. Our vetted team, transparent pricing, and comprehensive insurance give you peace of mind that your possessions are in safe hands from start to finish."
+      description: "Serving Nairobi since 2008, we've built a reputation as one of Kenya's most reliable moving companies. Our vetted team, transparent pricing, and comprehensive insurance give you peace of mind that your possessions are in safe hands from start to finish."
     },
     {
       icon: <FaLightbulb className="text-[#FF5000] text-4xl" />,
@@ -157,7 +157,7 @@ const ResidentialMoving = ({ serviceSEO }) => {
     location: 'Kenya',
     service: 'residential-moving',
     customTitle: 'Residential Moving Services Kenya | Nairobi, Mombasa | Taylor Movers',
-    customDescription: 'Professional residential moving services in Kenya - Nairobi, Mombasa, Kisumu & nationwide. ✓ 40,000+ successful moves ✓ Full insurance ✓ Expert team. Call +254 721 410 517!',
+    customDescription: 'Professional residential moving services in Kenya - Nairobi, Mombasa, Kisumu & nationwide. ✓ 48,000+ successful moves ✓ Full insurance ✓ Expert team. Call +254 721 410 517!',
     includeService: true,
     includeLocalBusiness: false
   })
@@ -217,12 +217,12 @@ const ResidentialMoving = ({ serviceSEO }) => {
               Mombasa, Kisumu, Eldoret, Nakuru, and all major towns. Whether you're moving within Nairobi, relocating 
               to Mombasa, or moving between counties, our experienced team handles every aspect of your residential 
               move—from careful packing and secure transportation to safe unpacking and setup in your new home. 
-              With over 40,000 successful residential moves across Kenya, we're the trusted choice for homeowners 
+              With over 48,000 successful residential moves across Kenya, we're the trusted choice for homeowners 
               and families nationwide.
             </p>
             <div className="flex items-center space-x-4 mb-4">
               <BsCheckCircle className="text-[#FF5000] text-2xl" />
-              <span className="text-gray-700 font-medium">Over 40,000 successful residential moves</span>
+              <span className="text-gray-700 font-medium">Over 48,000 successful residential moves</span>
             </div>
             <div className="flex items-center space-x-4 mb-4">
               <BsShield className="text-[#FF5000] text-2xl" />
@@ -230,7 +230,7 @@ const ResidentialMoving = ({ serviceSEO }) => {
             </div>
             <div className="flex items-center space-x-4 mb-8">
               <BsClock className="text-[#FF5000] text-2xl" />
-              <span className="text-gray-700 font-medium">Over a decade of proven experience</span>
+              <span className="text-gray-700 font-medium">Serving Kenya since 2008</span>
             </div>
             <QuoteModal quotebtn="orange" />
           </div>

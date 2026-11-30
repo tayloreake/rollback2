@@ -340,7 +340,7 @@ const MovingTestimonials = ({
           </div>
           <div className="text-center">
             <div className="text-3xl md:text-4xl font-bold text-[#FF5000] mb-2">
-              40,000+
+              48,000+
             </div>
             <div className="text-gray-600">Successful Moves</div>
           </div>

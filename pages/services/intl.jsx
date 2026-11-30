@@ -47,7 +47,7 @@ const InternationalMoving = ({ serviceSEO }) => {
     {
       icon: <RiShieldCheckFill className="text-[#FF5000] text-4xl" />,
       title: "Trusted & Experienced",
-      description: "Over a decade of experience with international standards ensures your belongings are handled safely and securely throughout the entire global relocation process."
+      description: "Experience since 2008 with international standards ensures your belongings are handled safely and securely throughout the entire global relocation process."
     },
     {
       icon: <RiCustomerService2Fill className="text-[#FF5000] text-4xl" />,

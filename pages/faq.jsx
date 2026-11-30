@@ -5,6 +5,7 @@ import Jumbotron from "../components/jumbotron"
 import { FaChevronDown, FaChevronUp, FaSearch } from "react-icons/fa"
 import { getFaqs } from "../sanity/sanity-utils"
 import WhatsAppButton from "../components/WhatsAppButton"
+import { yearsInBusiness } from "../lib/siteStats"
 
 const FAQ = ({ faqs }) => {
   const [openQuestions, setOpenQuestions] = useState({})
@@ -29,7 +30,7 @@ const FAQ = ({ faqs }) => {
     {
       id: 2,
       question: "How long has your company been in business?",
-      answer: "Taylor Movers Nairobi has been one of the leading moving companies in Nairobi Kenya since 2008. We have successfully executed over 40,000 residential and office relocations, including international moves to over 40 global destinations."
+      answer: "Taylor Movers Nairobi has been one of the leading moving companies in Nairobi Kenya since 2008. We have successfully executed over 48,000 residential and office relocations, including international moves to over 40 global destinations."
     },
     {
       id: 3,
@@ -392,7 +393,7 @@ Sea Freight: This is the most cost-effective option for a full household move. O
                       <div className="text-sm text-gray-600">Consultation</div>
                     </div>
                     <div className="animate-fade-in-up" style={{animationDelay: '0.4s'}}>
-                      <div className="text-2xl md:text-3xl font-bold text-[#FF5000] mb-1">17+</div>
+                      <div className="text-2xl md:text-3xl font-bold text-[#FF5000] mb-1">{yearsInBusiness()}+</div>
                       <div className="text-sm text-gray-600">Years Experience</div>
                     </div>
                   </div>

@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import Script from 'next/script'
+import { GOOGLE_RATING, GOOGLE_REVIEW_COUNT } from '../../lib/siteStats'
 
 const AdvancedSEO = ({
   title,
@@ -73,6 +74,12 @@ const AdvancedSEO = ({
           "longitude": localBusinessData.geo?.lng || "36.8172"
         },
         "openingHours": "Mo-Fr 08:00-18:00",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": String(GOOGLE_RATING),
+          "reviewCount": String(GOOGLE_REVIEW_COUNT),
+          "bestRating": "5"
+        },
         "serviceArea": {
           "@type": "GeoCircle",
           "geoMidpoint": {

@@ -2,14 +2,14 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { BiChevronRight } from "react-icons/bi";
 import Accordion from '../ui/Accordion';
-import Reviews from "../Reviews/reviews";
+import GoogleReviews from "../GoogleReviews";
 import { isMobile } from "react-device-detect";
 import Tabs, { Tab } from "../ui/Tabs";
 import imageUrlBuilder from "@sanity/image-url";
 import client from "../../sanity/config/client-config"
 
 
-const Clients = ({ content }) => {
+const Clients = ({ content, googleReviews }) => {
   const [info, setInfo] = useState([])
 
   const builder = imageUrlBuilder(client)
@@ -198,7 +198,7 @@ const Clients = ({ content }) => {
               </div>
 
               <div className="col-md-6">
-                <Reviews />
+                <GoogleReviews data={googleReviews} limit={3} />
               </div>
             </div>
           </div>

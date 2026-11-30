@@ -3,6 +3,7 @@ import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 // Using our custom 3D scroll trigger as fallback
+import { yearsInBusiness } from '../../lib/siteStats'
 import { 
   ThreeDScrollTriggerContainer, 
   ThreeDScrollTriggerRow 
@@ -232,7 +233,7 @@ export const LightswindClientsSection = ({
               transition={{ type: "spring", stiffness: 300 }}
             >
               <div className="w-3 h-3 bg-[#FF8A50] rounded-full animate-pulse" style={{animationDelay: '0.5s'}}></div>
-              <span className="font-semibold">15+ Years Experience</span>
+              <span className="font-semibold">{yearsInBusiness()}+ Years Experience</span>
             </motion.div>
             
           </div>
