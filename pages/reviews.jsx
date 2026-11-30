@@ -27,7 +27,7 @@ export default function ReviewsPage({ google }) {
       <div className="container pt-12 pb-16">
         <h1 className="mb-4 text-4xl font-bold text-[#FF5000] md:text-5xl">What customers say</h1>
         <p className="mb-8 max-w-3xl text-lg text-gray-600">
-          {GOOGLE_REVIEW_COUNT_LABEL} customers have reviewed us on Google. These are the latest, shown exactly as written.
+          {GOOGLE_REVIEW_COUNT_LABEL} customers have reviewed us on Google. Here are some of the best, shown exactly as written.
         </p>
         <GoogleReviews data={google} limit={5} />
         <div className="mt-10">

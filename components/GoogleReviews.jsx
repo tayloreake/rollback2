@@ -44,7 +44,7 @@ export default function GoogleReviews({ data, limit = 5, showHeader = true }) {
         ))}
       </div>
       <p className="mt-4 text-xs text-gray-500">
-        Recent reviews from Google. <a href={data.url} target="_blank" rel="noopener noreferrer" className="underline">Read all {data.count.toLocaleString('en-US')} reviews on Google</a>
+        Selected reviews from Google, shown as written. <a href={data.url} target="_blank" rel="noopener noreferrer" className="underline">Read all {data.count.toLocaleString('en-US')} reviews on Google</a>
       </p>
     </div>
   )

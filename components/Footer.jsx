@@ -104,6 +104,7 @@ const Footer = ({ caseStudies = [] }) => {
               </h3>
               <div className='bg-white rounded-lg p-4 flex justify-center items-center'>
                 <div className='text-center'>
+                  <a href='https://iamovers.org' target='_blank' rel='noopener noreferrer'>
                   <Image
                     src='/assets/badges/iam-trusted-badge.png'
                     alt='IAM Trusted Moving Professional - International Association of Movers'
@@ -111,6 +112,7 @@ const Footer = ({ caseStudies = [] }) => {
                     height={180}
                     className='mx-auto hover-scale transition-transform duration-300'
                   />
+                  </a>
                   <p className='text-xs text-gray-600 mt-2'>Trusted Moving Professional</p>
                 </div>
               </div>

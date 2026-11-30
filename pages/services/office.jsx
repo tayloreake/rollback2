@@ -228,7 +228,7 @@ const OfficeRelocation = ({ serviceSEO }) => {
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
               Relocating your office in Nairobi or across Kenya is more than a change of address—it's a critical 
               business move. Taylor Movers Kenya specializes in seamless office relocations, combining local expertise 
-              with global standards as members of the International Association of Movers. Since 2011, we've successfully 
+              with global standards as members of the International Association of Movers. Since 2008, we've successfully 
               completed over 42,000 moves, earning a reputation as one of Kenya's most trusted office moving companies.
             </p>
             <div className="flex items-center space-x-4 mb-4">
