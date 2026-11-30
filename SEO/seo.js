@@ -69,7 +69,6 @@ const generateLocalBusinessData = () => {
     },
     telephone: '+254721410517',
     email: 'info@taylorea.com',
-    priceRange: '$$',
     geo: {
       '@type': 'GeoCoordinates',
       latitude: -1.3197,

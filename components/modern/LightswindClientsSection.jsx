@@ -225,14 +225,6 @@ export const LightswindClientsSection = ({
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-            <motion.div
-              className="flex items-center space-x-2 text-[#FF5000]"
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <div className="w-3 h-3 bg-[#FF5000] rounded-full animate-pulse"></div>
-              <span className="font-semibold">500+ Successful Projects</span>
-            </motion.div>
             
             <motion.div
               className="flex items-center space-x-2 text-[#FF8A50]"
@@ -243,14 +235,6 @@ export const LightswindClientsSection = ({
               <span className="font-semibold">15+ Years Experience</span>
             </motion.div>
             
-            <motion.div
-              className="flex items-center space-x-2 text-[#FFB380]"
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <div className="w-3 h-3 bg-[#FFB380] rounded-full animate-pulse" style={{animationDelay: '1s'}}></div>
-              <span className="font-semibold">99% Client Satisfaction</span>
-            </motion.div>
           </div>
         </motion.div>
       </div>

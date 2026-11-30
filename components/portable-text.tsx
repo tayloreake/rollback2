@@ -4,7 +4,13 @@ import { urlFor } from '../lib/sanity'
 export const portableTextComponents: PortableTextComponents = {
     types: {
         image: ({ value }) => {
-            const imageUrl = value?.asset?.url || urlFor(value).width(800).url()
+            // An image block with no asset (e.g. left empty in Studio) must not
+            // crash the whole article: urlFor() throws on it.
+            let imageUrl = value?.asset?.url || null
+            if (!imageUrl && value?.asset) {
+                try { imageUrl = urlFor(value).width(800).url() } catch { imageUrl = null }
+            }
+            if (!imageUrl) return null
             return (
                 <div style={{ margin: '2rem 0' }}>
                     <img

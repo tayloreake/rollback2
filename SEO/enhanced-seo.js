@@ -184,7 +184,7 @@ export const generateOptimizedDescription = (page, location = 'Nairobi', service
         `Professional office relocation ${location} Kenya. Corporate moving experts handling everything from small offices to large enterprises. Weekend moves available.`
       ],
       'corporate-moving': [
-        `Corporate relocation specialists ${location}, Kenya. Large-scale business moves, employee relocations, project management. Trusted by 500+ companies. Quote now!`,
+        `Corporate relocation specialists ${location}, Kenya. Large-scale business moves, employee relocations, project management. Quote now!`,
         `Enterprise moving solutions ${location} Kenya. Professional corporate relocations with dedicated project managers. Minimize business disruption.`
       ],
       'warehousing-and-storage': [
