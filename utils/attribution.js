@@ -254,9 +254,9 @@ export function deriveLeadSource(attribution = {}, rawReferral = "") {
   // call an organic "Internet Search" answer a Google Ads conversion.
   const s = lower(rawReferral)
   if (!s) return "Websites"
-  // AI assistants: Zoho's Lead_Source picklist has no AI value yet. Until an admin adds one,
-  // file under Internet Search; the exact answer survives in GTM and the lead notification.
-  if (/(chatgpt|gemini|perplexity|copilot|grok|\bai\b)/.test(s)) return "Internet Search"
+  // AI assistants: 'AI Search' exists in Zoho Leads/Deals Lead_Source (added 30 Nov 2026).
+  // The visitor's exact answer also survives in GTM and the lead notification.
+  if (/(chatgpt|gemini|perplexity|copilot|grok|\bai\b)/.test(s)) return "AI Search"
   if (/(maps|business profile)/.test(s)) return "Google Business Profile"
   if (/(internet|google|search|web research)/.test(s)) return "Google Organic"
   if (/(facebook|meta|instagram|social)/.test(s)) return "Social Media Marketing"
