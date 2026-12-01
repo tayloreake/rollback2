@@ -72,10 +72,10 @@ const REFERRAL_OPTIONS = [
   "Previous Interactions",
 ];
 
-// Zoho's How_did_you_hear_about_us is a fixed picklist: send only values it accepts,
+// Zoho's How_did_you_hear_about_us is a fixed picklist ('AI Search' added 30 Nov 2026): send only values it accepts,
 // and carry the visitor's exact answer separately (GTM, notification email).
 const REFERRAL_TO_ZOHO = {
-  "AI Search (ChatGPT, Gemini, Perplexity, etc.)": "Internet Search",
+  "AI Search (ChatGPT, Gemini, Perplexity, etc.)": "AI Search",
   "Google Maps / Business Profile": "Internet Search",
 };
 
