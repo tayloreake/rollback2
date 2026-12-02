@@ -1,4 +1,5 @@
 import { GALLERY_CATEGORIES } from "../../utils/galleryCategories.js"
+import { seoImageFields } from "./seo-image"
 
 // Gallery photos are grouped in "albums". An album = a category + a bunch of
 // photos. To add photos: Studio -> Gallery -> pick a category -> New album ->
@@ -35,14 +36,19 @@ export default {
         {
           type: "image",
           options: { hotspot: true },
-          fields: [
-            { name: "alt", title: "Description (for accessibility and SEO)", type: "string" },
-            { name: "caption", title: "Caption (shown when the photo is opened)", type: "string" },
-          ],
+          fields: seoImageFields,
         },
       ],
       options: { layout: "grid", sortable: true },
       validation: (Rule) => Rule.required().min(1),
+    },
+    {
+      name: "altText",
+      title: "Album description (alt/summary)",
+      description: "One or two sentences describing the whole album. Used as the page summary and for AI search.",
+      type: "text",
+      rows: 2,
+      validation: (Rule) => Rule.max(300).warning("Keep the album description under 300 characters."),
     },
     {
       name: "order",

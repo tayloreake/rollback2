@@ -1,5 +1,5 @@
 import React from "react"
-import { getBlog } from "../../sanity/sanity-utils"
+import { getBlog, getBlogSlugByPreviousSlug } from "../../sanity/sanity-utils"
 import Image from "next/image"
 import { urlFor } from '../../lib/sanity'
 import { portableTextComponents } from "../../components/portable-text"
@@ -13,6 +13,7 @@ import { BsCalendar, BsHeart, BsBookmark, BsShare, BsArrowLeft } from "react-ico
 import Link from "next/link"
 import Head from "next/head"
 import { NOINDEX_POSTS } from "../../lib/noindexPosts"
+import { BlogAnswer, BlogFooterExtras } from "../../components/Blog/BlogExtras"
 import { SLUG_RENAMES, RETIRED_POSTS } from "../../lib/blogRedirects"
 import { formatDate } from "../../utils/formatDate"
 import { BlogThemeProvider, useBlogTheme } from "../../contexts/BlogThemeContext"
@@ -159,8 +160,8 @@ const BlogPostContent = ({ blog }) => {
       <Head>
         <title>{blog?.metaTitle || blog?.blogTitle || 'Blog Post'}</title>
         <meta name="description" content={blog?.metaDescription || blog?.blogExcerpt || ''} />
-        <link rel="canonical" href={`https://taylorea.com/blog/${blog?.slug?.current || ''}`} />
-        {NOINDEX_POSTS.includes(blog?.slug?.current) && <meta name="robots" content="noindex, follow" />}
+        <link rel="canonical" href={blog?.canonicalUrl || `https://taylorea.com/blog/${blog?.slug?.current || ''}`} />
+        {(NOINDEX_POSTS.includes(blog?.slug?.current) || blog?.noIndex) && <meta name="robots" content="noindex, follow" />}
         <meta property="og:title" content={blog?.metaTitle || blog?.blogTitle || 'Blog Post'} />
         <meta property="og:description" content={blog?.metaDescription || blog?.blogExcerpt || ''} />
         {blog?.blogImage && safeImageUrl(blog.blogImage) && (
@@ -171,7 +172,11 @@ const BlogPostContent = ({ blog }) => {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Article',
+            '@type': 'BlogPosting',
+            dateModified: blog?.lastUpdated || blog?._updatedAt,
+            image: safeImageUrl(blog?.blogImage) || undefined,
+            mainEntityOfPage: `https://taylorea.com/blog/${blog?.slug?.current || ''}`,
+            keywords: [blog?.primaryKeyword, ...(blog?.secondaryKeywords || [])].filter(Boolean).join(', ') || undefined,
             headline: blog?.blogTitle,
             description: blog?.blogExcerpt,
             datePublished: blog?.date,
@@ -190,6 +195,16 @@ const BlogPostContent = ({ blog }) => {
             ],
           }) }}
         />
+        {blog?.faqs?.length > 0 && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: blog.faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+            }) }}
+          />
+        )}
       </Head>
 
       <BlogLayout sidebar={sidebarContent}>
@@ -254,6 +269,7 @@ const BlogPostContent = ({ blog }) => {
             </div>
           )}
 
+          <BlogAnswer blog={blog} dark={theme === 'dark'} />
           {/* Article content */}
           {blog?.blogText && (
             <div className={`leading-relaxed blog-content ${
@@ -292,6 +308,7 @@ const BlogPostContent = ({ blog }) => {
           )}
         </article>
 
+        <BlogFooterExtras blog={blog} dark={theme === 'dark'} />
         {/* Comments section */}
         <CommentSection postId={blog?.slug?.current} />
       </BlogLayout>
@@ -317,6 +334,11 @@ export async function getServerSideProps(context) {
     // Renamed slug: once Sanity has the new slug the old one resolves to nothing -> 301 to the new URL.
     if (!blog && SLUG_RENAMES[slug]) {
       return { redirect: { destination: `/blog/${SLUG_RENAMES[slug]}`, permanent: true } }
+    }
+
+    if (!blog) {
+      const current = await getBlogSlugByPreviousSlug(slug)
+      if (current) return { redirect: { destination: `/blog/${current}`, permanent: true } }
     }
 
     // If blog is not found, return null

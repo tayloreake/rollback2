@@ -1,3 +1,4 @@
+import { seoImageFields } from "./seo-image"
 import { Rule } from "postcss";
 import { validation } from "sanity";
 
@@ -19,6 +20,7 @@ export default {
             options: {
                 hotspot: true,
             },
+            fields: seoImageFields,
             validation: Rule => Rule.required(),
         },
         {
@@ -137,6 +139,7 @@ export default {
             title: "Social Share Image (optional — falls back to main image)",
             type: "image",
             options: { hotspot: true },
+            fields: seoImageFields,
         },
         {
             name: "slug",

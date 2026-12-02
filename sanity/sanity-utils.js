@@ -58,7 +58,19 @@ export async function getBlogs() {
 export async function getBlog(slug) {
   if (!slug || typeof slug !== "string") return null
   return createClient(clientConfig).fetch(
-    `*[_type=="blogs" && slug.current == $slug][0]`,
+    `*[_type=="blogs" && slug.current == $slug][0]{
+      ...,
+      "relatedBlogs": relatedBlogs[]->{blogTitle, "slug": slug.current},
+      "relatedServices": relatedServices[]->{name, "slug": slug.current}
+    }`,
+    { slug }
+  )
+}
+// Old slug (listed under "Previous slugs" in Studio) -> current slug, for 301s.
+export async function getBlogSlugByPreviousSlug(slug) {
+  if (!slug || typeof slug !== "string") return null
+  return createClient(clientConfig).fetch(
+    `*[_type=="blogs" && $slug in previousSlugs && defined(slug.current)][0].slug.current`,
     { slug }
   )
 }
