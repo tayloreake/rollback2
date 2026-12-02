@@ -18,6 +18,7 @@ const SeoLandingPage = ({ page, gallery = [] }) => {
     '@type': 'MovingCompany',
     '@id': `${SITE}/#organization`,
     name: 'Taylor Movers Kenya',
+    legalName: 'Taylor Removal Solutions Limited',
     url: SITE,
     telephone: PHONE_TEL,
     email: 'info@taylorea.com',

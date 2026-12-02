@@ -3,7 +3,12 @@ const { execSync } = require('child_process')
 const PAGE_FILES = { '/': 'pages/index.js' }
 function lastmodFor(path) {
   try {
-    const f = PAGE_FILES[path] || `pages${path}.jsx`
+    // Dynamic template pages have no file of their own: use the last commit touching the data/template.
+    let f = PAGE_FILES[path] || `pages${path}.jsx`
+    if (path === '/movers' || path.startsWith('/movers/')) f = 'lib/seoPages components/Services/SeoLandingPage.jsx pages/movers'
+    else if (path.startsWith('/gallery/')) f = 'pages/gallery pages/gallery.jsx'
+    else if (path.startsWith('/services/') && !require('fs').existsSync(`pages${path}.jsx`)) f = 'lib/seoPages components/Services/SeoLandingPage.jsx'
+    else if (path.startsWith('/resources')) f = 'lib/resources.js pages/resources'
     const d = execSync(`git log -1 --format=%cI -- ${f}`, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
     return d || undefined
   } catch (e) { return undefined }
