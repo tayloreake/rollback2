@@ -104,7 +104,7 @@ const Footer = ({ caseStudies = [] }) => {
               </h3>
               <div className='bg-white rounded-lg p-4 flex justify-center items-center'>
                 <div className='text-center'>
-                  <a href='https://iamovers.org' target='_blank' rel='noopener noreferrer'>
+                  <a href='https://mobilityex.com/index.html#/search/service-providers/17247?svc=Taylor%20Removal%20Solutions%20Limited&range=50&assocs=800&fvw=c' target='_blank' rel='noopener noreferrer'>
                   <Image
                     src='/assets/badges/iam-trusted-badge.png'
                     alt='IAM Trusted Moving Professional - International Association of Movers'
