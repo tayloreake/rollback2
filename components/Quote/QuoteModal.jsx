@@ -131,17 +131,21 @@ const QuoteModal = ({ quotebtn }) => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-[9999] bg-black bg-opacity-60 backdrop-blur-sm"
+          className="fixed inset-0 z-[9999] bg-black bg-opacity-60 backdrop-blur-sm overscroll-contain"
           onClick={handleBackdropClick}
         >
           {/* Modal Container - Centered and Scrollable */}
-          <div className="flex items-start justify-center min-h-screen p-2 sm:p-4 pt-4 sm:pt-8 pb-4">
+          <div
+            className="flex items-start justify-center p-2 sm:p-4 pt-4 sm:pt-8 pb-4"
+            style={{ height: '100dvh', minHeight: '-webkit-fill-available' }}
+          >
             <div 
               ref={modalRef}
               className="relative w-full max-w-md bg-white rounded-xl shadow-2xl"
               onClick={(e) => e.stopPropagation()}
               style={{
-                maxHeight: '95vh',
+                // dvh excludes the mobile browser toolbar; vh does not and clips the submit button
+                maxHeight: 'calc(100dvh - 2rem)',
                 display: 'flex',
                 flexDirection: 'column'
               }}
@@ -163,7 +167,8 @@ const QuoteModal = ({ quotebtn }) => {
                 style={{
                   WebkitOverflowScrolling: 'touch',
                   scrollBehavior: 'smooth',
-                  minHeight: 0
+                  minHeight: 0,
+                  paddingBottom: 'env(safe-area-inset-bottom)'
                 }}
               >
                 <div className="quote-form-scroll-wrapper" style={{ minHeight: '100%' }}>

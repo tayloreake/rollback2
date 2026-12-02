@@ -225,11 +225,6 @@ const BlogPostContent = ({ blog }) => {
               </div>
               
               <div className="flex items-center space-x-4">
-                <button type="button" aria-label="Like this article" className="flex items-center space-x-1 hover:text-red-400 transition-colors">
-                  <BsHeart size={16} />
-                  <span>70</span>
-                </button>
-                
                 <button type="button" aria-label="Save this article" className="flex items-center space-x-1 hover:text-orange-400 transition-colors">
                   <BsBookmark size={16} />
                   <span>Save</span>

@@ -164,29 +164,7 @@ const BlogCard = ({ blog }) => {
         theme === 'dark' ? 'border-gray-700' : 'border-gray-200'
       }`}>
         <div className="flex items-center space-x-4">
-          <button
-            onClick={handleLike}
-            className={`flex items-center space-x-1 text-sm transition-colors ${
-              isLiked 
-                ? 'text-red-500' 
-                : theme === 'dark'
-                  ? 'text-gray-400 hover:text-red-400'
-                  : 'text-gray-500 hover:text-red-500'
-            }`}
-          >
-            <BsHeart size={16} className={isLiked ? 'fill-current' : ''} />
-            <span>70</span>
-          </button>
-          
-          <button className={`flex items-center space-x-1 text-sm transition-colors ${
-            theme === 'dark'
-              ? 'text-gray-400 hover:text-blue-400'
-              : 'text-gray-500 hover:text-blue-500'
-          }`}>
-            <BsChat size={16} />
-            <span>43</span>
-          </button>
-        </div>
+</div>
 
         <div className="flex items-center space-x-2">
           <button
