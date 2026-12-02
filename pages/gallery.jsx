@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState, useCallback } from "react"
 import Head from "next/head"
 import Image from "next/image"
 import Link from "next/link"
-import { useRouter } from "next/router"
 import PageTitle from "../components/PageTitle"
 import getPageMetadata from "../SEO/seo"
 import { getGalleryAlbums } from "../sanity/sanity-utils"
@@ -17,23 +16,14 @@ const LEGACY_IMAGES = legacyContext.keys().map(legacyContext)
 
 const ALL = "all"
 
-const Gallery = ({ albums = [] }) => {
-  const router = useRouter()
+// `category` comes from the URL: /gallery (all) or /gallery/office-moves.
+// Tabs are real links so every category is a crawlable page.
+const Gallery = ({ albums = [], category = ALL }) => {
   const gallery = useMemo(() => buildGallery({ albums, legacy: LEGACY_IMAGES }), [albums])
-  const [active, setActive] = useState(ALL)
+  const active = category
   const [lightbox, setLightbox] = useState(null) // index into `visible`
 
-  // Deep-link: /gallery?category=office-moves
-  useEffect(() => {
-    const q = router.query?.category
-    if (typeof q === "string" && gallery.categories.some((c) => c.id === q)) setActive(q)
-  }, [router.query?.category, gallery.categories])
-
-  const choose = (id) => {
-    setActive(id)
-    setLightbox(null)
-    router.replace({ pathname: "/gallery", query: id === ALL ? {} : { category: id } }, undefined, { shallow: true, scroll: false })
-  }
+  useEffect(() => setLightbox(null), [category])
 
   const visible = useMemo(() => {
     if (active === ALL) return gallery.all
@@ -57,11 +47,42 @@ const Gallery = ({ albums = [] }) => {
     return () => window.removeEventListener("keydown", onKey)
   }, [lightbox, step])
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://taylorea.com"
+  const isAll = active === ALL
+  const pagePath = isAll ? "/gallery" : `/gallery/${active}`
   const seoData = getPageMetadata("gallery", {
-    customTitle: "Moving Gallery | Taylor Movers Nairobi",
-    customDescription:
-      "See Taylor Movers Kenya in action: household, office, staff relocation, cross-border and international moves, plus crating services, since 2008.",
+    customTitle: isAll
+      ? "Moving Gallery | Taylor Movers Nairobi"
+      : `${activeTitle} Photos | Taylor Movers Kenya Gallery`,
+    customDescription: isAll
+      ? "See Taylor Movers Kenya in action: household, office, staff relocation, cross-border and international moves, plus crating services, since 2008."
+      : `Photos of ${activeTitle.toLowerCase()} by Taylor Movers Kenya: the crew, the packing and the trucks at work.`,
+    canonicalPath: pagePath,
   })
+  const imageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: seoData.title,
+    url: `${siteUrl}${pagePath}`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: visible
+        .filter((i) => i.kind === "sanity")
+        .slice(0, 50)
+        .map((i, n) => ({
+          "@type": "ImageObject",
+          position: n + 1,
+          contentUrl: sanityImageUrl(i.src, 1600, 80),
+          thumbnailUrl: sanityImageUrl(i.src, 400),
+          name: i.caption || i.alt,
+          description: i.description || i.alt,
+          caption: i.caption || undefined,
+          creditText: "Taylor Movers Kenya",
+          creator: { "@type": "Organization", name: "Taylor Movers Kenya" },
+          copyrightNotice: "Taylor Movers Kenya",
+        })),
+    },
+  }
 
   const current = lightbox !== null ? visible[lightbox] : null
 
@@ -71,26 +92,26 @@ const Gallery = ({ albums = [] }) => {
         <title>{seoData.title}</title>
         <meta name="description" content={seoData.description} />
         <link rel="canonical" href={seoData.canonical} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageJsonLd) }} />
       </Head>
       <div className="w-full h-full bg-[#EDEDED] pt-8 pb-10">
         <section className="container">
-          <h1 className="text-[#F05423] text-3xl font-[600] text-center">Our Moving Gallery</h1>
+          <h1 className="text-[#F05423] text-3xl font-[600] text-center">{isAll ? "Our Moving Gallery" : `${activeTitle} Gallery`}</h1>
         </section>
 
         <section className="container">
-          <div className="my-4 flex flex-wrap" role="tablist" aria-label="Gallery categories">
+          <div className="my-4 flex flex-wrap" aria-label="Gallery categories">
             {[{ id: ALL, title: "All" }, ...gallery.categories].map((c) => (
-              <button
+              <Link
                 key={c.id}
-                role="tab"
-                aria-selected={active === c.id}
-                onClick={() => choose(c.id)}
+                href={c.id === ALL ? "/gallery" : `/gallery/${c.id}`}
+                aria-current={active === c.id ? "page" : undefined}
                 className={`hover:bg-[#FF5000] text-white mr-3 mb-2 btn rounded-3xl px-3 md:px-5 py-1 ${
                   active === c.id ? "bg-[#FF5000]" : "bg-[#6D6E71]"
                 }`}
               >
                 {c.title}
-              </button>
+              </Link>
             ))}
           </div>
 

@@ -325,6 +325,8 @@ export async function getGalleryAlbums() {
           _key,
           alt,
           caption,
+          description,
+          decorative,
           "url": asset->url,
           "width": asset->metadata.dimensions.width,
           "height": asset->metadata.dimensions.height,

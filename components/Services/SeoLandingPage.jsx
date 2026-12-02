@@ -12,7 +12,7 @@ const PHONE_TEL = '+254721410517'
 // `page` shape: { path, kind: 'service'|'location', name, title, metaTitle,
 // metaDescription, h1, directAnswer, intro, sections[{heading, body[], bullets[]}],
 // steps[{title, text}], faqs[{q, a}], related[{label, href}], area?, lastUpdated }
-const SeoLandingPage = ({ page }) => {
+const SeoLandingPage = ({ page, gallery = [] }) => {
   const url = `${SITE}${page.path}`
   const company = {
     '@type': 'MovingCompany',
@@ -146,6 +146,31 @@ const SeoLandingPage = ({ page }) => {
             ))}
           </ol>
         </section>
+
+        {gallery.length > 0 && (
+          <section className="my-10">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#FF5000] mb-4">Photos from real Taylor Movers jobs</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {gallery.map((g) => (
+                <figure key={g.url} className="m-0">
+                  <img
+                    src={`${g.url}?w=600&auto=format&q=75`}
+                    alt={g.alt}
+                    width={g.width}
+                    height={g.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-40 md:h-44 object-cover rounded-lg"
+                  />
+                  {g.caption && <figcaption className="text-xs text-gray-500 mt-1">{g.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+            <p className="mt-3">
+              <Link href="/gallery" className="underline text-[#FF5000]">See the full gallery</Link>
+            </p>
+          </section>
+        )}
 
         <section className="my-10 rounded-xl bg-gray-50 border border-gray-200 p-6">
           <h2 className="text-2xl font-bold mb-2">What does it cost?</h2>

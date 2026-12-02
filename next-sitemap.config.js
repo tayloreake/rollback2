@@ -95,7 +95,8 @@ module.exports = {
       }
     ],
     additionalSitemaps: [
-      `${process.env.NEXT_PUBLIC_SITE_URL || "https://taylorea.com"}/server-sitemap.xml`
+      `${process.env.NEXT_PUBLIC_SITE_URL || "https://taylorea.com"}/server-sitemap.xml`,
+      `${process.env.NEXT_PUBLIC_SITE_URL || "https://taylorea.com"}/image-sitemap.xml`
     ]
   }
 }

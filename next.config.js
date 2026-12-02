@@ -63,6 +63,7 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: '/server-sitemap.xml', destination: '/api/server-sitemap' },
+      { source: '/image-sitemap.xml', destination: '/api/image-sitemap' },
     ]
   },
 
@@ -73,6 +74,8 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/Quotes', destination: '/quote', permanent: true },
+      // Old filter URL /gallery?category=x -> real category page.
+      { source: '/gallery', has: [{ type: 'query', key: 'category', value: '(?<cat>[a-z-]+)' }], destination: '/gallery/:cat', permanent: true },
       { source: '/ServicesPage', destination: '/services', permanent: true },
       { source: '/services/moves', destination: '/services/long', permanent: true },
       // Legacy service slugs still indexed / linked externally.

@@ -79,3 +79,4 @@ Disallow: /api/
 # Sitemaps
 Sitemap: https://taylorea.com/sitemap.xml
 Sitemap: https://taylorea.com/server-sitemap.xml
+Sitemap: https://taylorea.com/image-sitemap.xml
