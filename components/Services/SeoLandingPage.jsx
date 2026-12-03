@@ -174,7 +174,7 @@ const SeoLandingPage = ({ page, gallery = [] }) => {
         )}
 
         <section className="my-10 rounded-xl bg-gray-50 border border-gray-200 p-6">
-          <h2 className="text-2xl font-bold mb-2">What does it cost?</h2>
+          <h2 className="text-2xl font-bold mb-2">Get your free quote</h2>
           <p className="text-gray-700 mb-4">
             We quote each move individually, because inventory, access, floors, distance and date drive the price. A
             quote is free and carries no obligation. Tell us the details and we will confirm the price in writing.
