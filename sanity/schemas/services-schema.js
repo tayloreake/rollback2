@@ -1,4 +1,4 @@
-import { seoImageFields } from "./seo-image"
+import { seoImageFields } from "./seo-image.js"
 import { Rule } from "postcss";
 import { validation } from "sanity";
 

@@ -1,4 +1,4 @@
-import { seoImageFields, isNewDoc } from "./seo-image"
+import { seoImageFields, isNewDoc } from "./seo-image.js"
 
 // Only Studio administrators may touch canonical URL, noindex and published slugs.
 const notAdmin = ({ currentUser }) => !(currentUser?.roles || []).some((r) => r.name === "administrator")

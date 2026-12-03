@@ -465,7 +465,7 @@ const QuoteForm = () => {
         </form>
       </div>
 
-      <div className='px-6 pb-6 pt-4 bg-white border-t border-slate-100'>
+      <div className='sticky bottom-0 z-10 px-6 pb-6 pt-4 bg-white border-t border-slate-100' style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}>
         <button type='submit' onClick={(e) => { e.preventDefault(); if (formRef.current) { formRef.current.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); } }} disabled={isSubmitting} className='w-full bg-[#FF5000] text-white px-6 py-4 rounded-xl hover:bg-[#D94300] transition-all font-bold text-base disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_10px_25px_-8px_rgba(255,80,0,0.7)]'>
           {isSubmitting ? (<span className='flex items-center justify-center gap-2'><span className='animate-spin rounded-full h-5 w-5 border-b-2 border-white' />Submitting secure request…</span>) : (<span>Request My Free Quote →</span>)}
         </button>

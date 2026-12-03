@@ -1,5 +1,5 @@
 import { GALLERY_CATEGORIES } from "../../utils/galleryCategories.js"
-import { seoImageFields } from "./seo-image"
+import { seoImageFields } from "./seo-image.js"
 
 // Gallery photos are grouped in "albums". An album = a category + a bunch of
 // photos. To add photos: Studio -> Gallery -> pick a category -> New album ->
