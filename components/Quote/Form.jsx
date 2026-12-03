@@ -7,6 +7,7 @@ import AttributionHiddenFields from "../AttributionHiddenFields"
 import { getFormAttribution } from "../../utils/attribution"
 import { newEventId, getMetaContext } from "../../utils/metaTracking"
 import { gtmPushLead } from "../../utils/gtm"
+import useQuoteFormStart from "../../hooks/useQuoteFormStart"
 import WhatsAppButton from "../WhatsAppButton"
 
 // Split a "Full Name" input into Zoho's required First_Name / Last_Name pair.
@@ -98,6 +99,7 @@ const QuoteForm = () => {
   const recaptchaRef = useRef(null)
   const formRef = useRef(null)
   const { trap, getBotFields } = useBotTrap()
+  const trackQuoteFormStart = useQuoteFormStart("quote_modal")
   const leadEventIdRef = useRef(null)
 
   // Show notice if persisted data was loaded
@@ -386,7 +388,7 @@ const QuoteForm = () => {
       </div>
 
       <div className='px-6 py-5'>
-        <form ref={formRef} onSubmit={handleSubmit} className='w-full flex flex-col gap-5'>
+        <form ref={formRef} onSubmit={handleSubmit} onChange={trackQuoteFormStart} className='w-full flex flex-col gap-5'>
           {trap}
           {/* Filled by Zoho zcga.js with the Google Ads click id */}
           <input type="hidden" id="zc_gad" name="zc_gad" defaultValue="" />
@@ -463,7 +465,7 @@ const QuoteForm = () => {
         </form>
       </div>
 
-      <div className='px-6 pb-6 pt-4 bg-white border-t border-slate-100'>
+      <div className='sticky bottom-0 z-10 px-6 pb-6 pt-4 bg-white border-t border-slate-100' style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom))' }}>
         <button type='submit' onClick={(e) => { e.preventDefault(); if (formRef.current) { formRef.current.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true })); } }} disabled={isSubmitting} className='w-full bg-[#FF5000] text-white px-6 py-4 rounded-xl hover:bg-[#D94300] transition-all font-bold text-base disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_10px_25px_-8px_rgba(255,80,0,0.7)]'>
           {isSubmitting ? (<span className='flex items-center justify-center gap-2'><span className='animate-spin rounded-full h-5 w-5 border-b-2 border-white' />Submitting secure request…</span>) : (<span>Request My Free Quote →</span>)}
         </button>

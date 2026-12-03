@@ -26,8 +26,9 @@ export function buildGallery({ albums = [], legacy = [] } = {}) {
         width: img.width || 4,
         height: img.height || 3,
         lqip: img.lqip || "",
-        alt: img.alt || [album.title, cat.title].filter(Boolean).join(" - "),
+        alt: img.decorative ? "" : img.alt || [album.title, cat.title].filter(Boolean).join(" - "),
         caption: img.caption || "",
+        description: img.description || "",
         category: cat.id,
       })
     }
