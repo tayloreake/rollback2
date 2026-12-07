@@ -172,6 +172,26 @@ const Footer = ({ caseStudies = [] }) => {
                   </div>
                 </Link>
               </div>
+              <h4 className='text-gray-500 text-xs font-semibold uppercase tracking-wide mt-5 mb-2 px-2'>More services</h4>
+              <ul className='grid grid-cols-2 gap-x-3 gap-y-1 px-2 text-sm'>
+                {[
+                  ['Apartment Moving', '/services/apartment-moving'],
+                  ['Student Moving', '/services/student-moving'],
+                  ['Packing Services', '/services/packing-services'],
+                  ['Furniture Assembly', '/services/furniture-assembly'],
+                  ['Same-Day Moving', '/services/same-day-moving'],
+                  ['Loading & Offloading', '/services/loading-and-offloading'],
+                  ['Safe & Vault Moving', '/services/safe-and-vault-moving'],
+                  ['Medical & Lab Equipment', '/services/medical-and-lab-equipment-moving'],
+                  ['Art & Antiques', '/services/art-and-antiques-moving'],
+                ].map(([label, href]) => (
+                  <li key={href}>
+                    <Link prefetch={false} href={href} className='block py-1 text-gray-600 hover:text-[#FF5000] transition-colors duration-300'>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
             
             {/* About Us */}
