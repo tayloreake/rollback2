@@ -51,13 +51,20 @@ import { useSectionTracking } from '../hooks/useGTM';
 
 // Enhanced Home Components
 import { EnhancedHero } from '../components/modern/AnimatedHero';
-import { LightswindClientsSection } from '../components/modern/LightswindClientsSection';
+// Below-the-fold sections: split out of the initial bundle, still server-rendered for SEO.
+const LightswindClientsSection = dynamic(
+  () => import('../components/modern/LightswindClientsSection').then((m) => m.LightswindClientsSection),
+  { ssr: true, loading: () => <div style={{ minHeight: 320 }} /> }
+);
 import { 
   ModernButton, 
   FeatureCard, 
   TestimonialCard 
 } from '../components/modern/ModernComponents';
-import MovingTestimonials from '../components/modern/MovingTestimonials';
+const MovingTestimonials = dynamic(
+  () => import('../components/modern/MovingTestimonials'),
+  { ssr: true, loading: () => <div style={{ minHeight: 400 }} /> }
+);
 import { 
   ScrollReveal, 
   StaggerContainer, 

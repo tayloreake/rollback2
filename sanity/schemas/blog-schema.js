@@ -173,10 +173,44 @@ export default {
     {
       name: "relatedServices",
       title: "Related services",
+      description: "2-3 services. Pick from the fixed list and add one line on why it is relevant.",
       type: "array",
       group: "links",
-      of: [{ type: "reference", to: [{ type: "service" }] }],
-      validation: warnIf((v) => !v || v.length === 0, "No related service linked. Add at least one."),
+      of: [
+        {
+          type: "object",
+          name: "relatedService",
+          fields: [
+            {
+              name: "service",
+              title: "Service",
+              type: "string",
+              options: {
+                list: [
+                  { title: "Household and long distance moves", value: "home" },
+                  { title: "Office moves", value: "office" },
+                  { title: "Corporate staff relocation", value: "corporate" },
+                  { title: "International moves", value: "intl" },
+                  { title: "Warehousing and storage", value: "storage" },
+                  { title: "Special services", value: "special" },
+                ],
+              },
+              validation: (Rule) => Rule.required(),
+            },
+            { name: "reason", title: "Why it is relevant (one line)", type: "string" },
+          ],
+          preview: { select: { title: "service", subtitle: "reason" } },
+        },
+        // Legacy references stay readable until migrated by scripts/migrate-related-services.mjs
+        { type: "reference", to: [{ type: "service" }] },
+      ],
+      validation: (Rule) => [
+        Rule.custom((v) => (!v || v.length === 0 ? "No related service linked. Add 2-3." : true)).warning(),
+        Rule.custom((v) => {
+          const keys = (v || []).map((i) => i.service || i._ref)
+          return new Set(keys).size === keys.length ? true : "Each service can be added once."
+        }),
+      ],
     },
     {
       name: "relatedBlogs",
