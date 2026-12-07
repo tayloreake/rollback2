@@ -2,6 +2,7 @@ import React from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
 import Jumbotron from '../../components/jumbotron'
+import { clampTitle } from '../../lib/seoPages/clamp'
 import { RESOURCES, getResource } from '../../lib/resources'
 
 const SITE = 'https://taylorea.com'
@@ -33,7 +34,7 @@ export default function ResourcePage({ slug }) {
   return (
     <>
       <Head>
-        <title>{`${r.title} | Taylor Movers Kenya`}</title>
+        <title>{clampTitle(`${r.title} | Taylor Movers Kenya`)}</title>
         <meta name="description" content={r.description} />
         <link rel="canonical" href={url} />
         <meta property="og:title" content={r.title} />
