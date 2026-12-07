@@ -23,10 +23,14 @@ export default function Document() {
                    id="google-tag-manager"
                    strategy="beforeInteractive"
                    dangerouslySetInnerHTML={{
-                    __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                    __html: `(function(w,d,s,l,i){var started=false,evs=['pointerdown','keydown','scroll','touchstart','mousemove'];
+                function load(){if(started)return;started=true;evs.forEach(function(e){w.removeEventListener(e,load)});
+                w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+                var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;
+                j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}
+                evs.forEach(function(e){w.addEventListener(e,load,{passive:true,once:true})});
+                function later(){setTimeout(load,2500)}
+                if(d.readyState==='complete'){later()}else{w.addEventListener('load',later,{once:true})}
                 })(window,document,'script','dataLayer','GTM-W6T72F2Z');`,
                 }}
                 />
