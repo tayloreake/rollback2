@@ -128,7 +128,7 @@ const saveWhatsAppLead = async ({ ref, placement, page, referrer, utm, quote }) 
     ...attributionRecord(attribution, "", { name: "WhatsApp Enquiry", id: "whatsapp" }),
     First_Name: quote.firstName || undefined,
     Last_Name: quote.lastName || quote.firstName || "Website Lead",
-    Email: quote.email,
+    Email: quote.email || undefined,
     Phone: quote.phoneNumber,
     Move_Types: quote.moveType,
     Origin_Address_Street_Address: quote.location,
@@ -192,18 +192,18 @@ export default async function handler(req, res) {
     }
 
     const quote = { ...payload.quoteData }
-    if (!safeText(quote.email, 120)) return jsonError(res, 400, "Please provide an email address")
+    // Only a name and a phone number are required. Email and move details are optional
+    // (they arrive only when the visitor already filled the quote form); validate them if present.
     const valid = validateQuoteData(quote)
     if (!valid.ok) return jsonError(res, 400, valid.error || "Please check your details")
     const phoneDigits = String(quote.phoneNumber || "").replace(/\D/g, "")
     if (phoneDigits.length < 7 || phoneDigits.length > 15) return jsonError(res, 400, "Invalid phone number")
-    if (String(quote.location || "").length < 3 || String(quote.destination || "").length < 3 || !quote.moveType || !quote.bedrooms) {
-      return jsonError(res, 400, "Please provide your move details")
-    }
     const date = String(quote.moveDate || "")
-    const parsedDate = new Date(`${date}T00:00:00.000Z`)
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
-      return jsonError(res, 400, "Please provide a valid move date")
+    if (date) {
+      const parsedDate = new Date(`${date}T00:00:00.000Z`)
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) {
+        return jsonError(res, 400, "Please provide a valid move date")
+      }
     }
 
     const recaptchaToken = safeText(payload.recaptchaToken, 4096)
