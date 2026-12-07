@@ -17,8 +17,9 @@ export default function MoversHub({ locations, services }) {
       </Head>
       <h1 className="text-3xl md:text-4xl font-bold text-[#FF5000] mb-4">Areas we serve</h1>
       <p className="text-lg text-gray-700 mb-8">
-        Taylor Movers Kenya has moved homes and offices from Nairobi since 2008. Pick your area for local access notes,
-        common questions and a free quote.
+        Taylor Movers Kenya has moved homes and offices from Nairobi since 2008. We serve the whole of Kenya and move
+        internationally, to and from any country worldwide. Pick your area for local access notes, common questions and
+        a free quote. If your area is not listed, submit the quote form and we will confirm.
       </p>
       <ul className="grid sm:grid-cols-2 gap-3 mb-12">
         {locations.map((l) => (
