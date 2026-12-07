@@ -1,4 +1,5 @@
 import { FOUNDED_YEAR } from '../lib/siteStats'
+import { clampTitle, clampDescription } from '../lib/seoPages/clamp'
 
 // Comprehensive SEO metadata generator
 const getPageMetadata = (pageName, options = {}) => {
@@ -13,8 +14,8 @@ const getPageMetadata = (pageName, options = {}) => {
   } = options
 
   // Generate basic metadata
-  const title = customTitle || `${pageName} - Taylor Movers ${location}`
-  const description = customDescription || `Professional moving services in ${location}. Taylor Movers provides reliable and efficient moving solutions.`
+  const title = clampTitle(customTitle || `${pageName} - Taylor Movers ${location}`)
+  const description = clampDescription(customDescription || `Professional moving services in ${location}. Taylor Movers provides reliable and efficient moving solutions.`)
   const keywords = customKeywords.length > 0 ? customKeywords : [
     'moving services', 'relocation', location.toLowerCase(), 'professional movers',
     'kenya movers', 'nairobi moving company', 'taylor movers'
