@@ -40,6 +40,7 @@ export async function getBlogs() {
         blogTitle,
         blogExcerpt,
         blogImage,
+        "imgW": blogImage.asset->metadata.dimensions.width,
         date,
         slug,
         author->{
