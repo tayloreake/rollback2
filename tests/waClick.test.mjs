@@ -103,11 +103,44 @@ test("missing contact details are rejected without a CRM write", async () => {
   assert.equal(calls.some((call) => /\/crm\/v6\/Leads$/.test(call.url)), false)
 })
 
-test("missing email is rejected because WhatsApp intake collects all three contact details", async () => {
+test("name and phone are enough: lead is saved without email or move details", async () => {
   calls.length = 0
-  const result = await run(validPayload({ quoteData: { ...validPayload().quoteData, email: "" } }))
-  assert.equal(result.status, 400)
-  assert.equal(calls.some((call) => /\/crm\/v6\/Leads$/.test(call.url)), false)
+  const result = await run(validPayload({ quoteData: { firstName: "Amina", lastName: "Kamau", phoneNumber: "+254 712 345 678" } }), "10.0.0.20")
+  assert.equal(result.status, 201)
+  const write = calls.find((call) => /\/crm\/v6\/Leads$/.test(call.url))
+  assert.ok(write)
+  const record = JSON.parse(write.body).data[0]
+  assert.equal(record.Last_Name, "Kamau")
+  assert.equal(record.Phone, "+254712345678")
+  assert.equal(record.Email, undefined)
+  assert.equal(record.Move_Types, undefined)
+  assert.equal(record.Origin_Address_Street_Address, undefined)
+  assert.equal(record.Lead_Source, "Web - WhatsApp")
+  assert.match(record.Description, /^Ref WA-12345678 \|/)
+})
+
+test("single-word name is accepted", async () => {
+  calls.length = 0
+  const result = await run(validPayload({ quoteData: { lastName: "Wanjiku", phoneNumber: "0712345678" } }), "10.0.0.21")
+  assert.equal(result.status, 201)
+})
+
+test("missing name or phone is still rejected without a CRM write", async () => {
+  for (const [i, quoteData] of [{ phoneNumber: "+254712345678" }, { firstName: "Amina", lastName: "Kamau" }].entries()) {
+    calls.length = 0
+    const result = await run(validPayload({ quoteData }), `10.0.0.${30 + i}`)
+    assert.equal(result.status, 400)
+    assert.equal(calls.some((call) => /\/crm\/v6\/Leads$/.test(call.url)), false)
+  }
+})
+
+test("an invalid optional email or date is rejected when supplied", async () => {
+  for (const [i, extra] of [{ email: "not-an-email" }, { moveDate: "2099-02-31" }].entries()) {
+    calls.length = 0
+    const result = await run(validPayload({ quoteData: { firstName: "Amina", lastName: "Kamau", phoneNumber: "+254712345678", ...extra } }), `10.0.0.${40 + i}`)
+    assert.equal(result.status, 400)
+    assert.equal(calls.some((call) => /\/crm\/v6\/Leads$/.test(call.url)), false)
+  }
 })
 
 test("malformed and overlength phone numbers are rejected before CRM save", async () => {
