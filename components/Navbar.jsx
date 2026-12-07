@@ -5,9 +5,15 @@ import { AiOutlineMenu, AiOutlineClose } from 'react-icons/ai'
 import { FaTwitter, FaFacebook, FaLinkedin, FaChevronDown } from 'react-icons/fa'
 import { useRouter } from 'next/router'
 import client from '../sanity/config/client-config'
-import QuoteForm from './Quote/Form'
+import dynamic from 'next/dynamic'
 import imageUrlBuilder from '@sanity/image-url'
 import { gtmTrackPhoneClick } from '../utils/gtm'
+
+// The quote form (with reCAPTCHA and validation) is only needed once the modal is opened.
+const QuoteForm = dynamic(() => import('./Quote/Form'), {
+    ssr: false,
+    loading: () => <div className='p-8 text-center text-slate-500'>Loading quote form…</div>,
+})
 
 const Navbar = () => {
     const [open, setOpen] = useState(false)

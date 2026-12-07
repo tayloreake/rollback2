@@ -61,7 +61,7 @@ export async function getBlog(slug) {
     `*[_type=="blogs" && slug.current == $slug][0]{
       ...,
       "relatedBlogs": relatedBlogs[]->{blogTitle, "slug": slug.current},
-      "relatedServices": relatedServices[]->{name, "slug": slug.current}
+      "relatedServices": relatedServices[]{_key, _type, service, reason, "refSlug": @->slug.current, "refName": @->name}
     }`,
     { slug }
   )

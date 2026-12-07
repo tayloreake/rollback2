@@ -56,6 +56,11 @@ const nextConfig = {
   // Disable source maps in production
   productionBrowserSourceMaps: false,
 
+  // Import only the icons/components actually used from large barrel packages.
+  experimental: {
+    optimizePackageImports: ['react-icons/fa', 'react-icons/ai', 'react-icons/bs', 'react-icons/ri', 'react-icons/fi', 'react-icons/md', 'lucide-react', 'framer-motion'],
+  },
+
   // Don't expose Next.js version (audit §5)
   poweredByHeader: false,
 

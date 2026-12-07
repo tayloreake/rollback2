@@ -1,12 +1,30 @@
 import React from 'react'
 import Link from 'next/link'
 
-// Sanity "service" documents use their own slugs; map them to the real site routes.
-const SERVICE_ROUTES = {
-  'residential-moves': '/services/home',
-  'office-moves': '/services/office',
-  'international-moves': '/services/intl',
-  'warehousing-and-storage': '/services/storage',
+// The six service pages. Editors pick a key in Studio; legacy references map via LEGACY.
+const SERVICES = {
+  home: { name: 'Household and long distance moves', href: '/services/home' },
+  office: { name: 'Office moves', href: '/services/office' },
+  corporate: { name: 'Corporate staff relocation', href: '/services/corporate' },
+  intl: { name: 'International moves', href: '/services/intl' },
+  storage: { name: 'Warehousing and storage', href: '/services/storage' },
+  special: { name: 'Special services', href: '/services/special' },
+}
+const LEGACY = {
+  'residential-moves': 'home',
+  'office-moves': 'office',
+  'international-moves': 'intl',
+  'warehousing-and-storage': 'storage',
+}
+const resolveServices = (list = []) => {
+  const seen = new Set()
+  return (list || []).reduce((out, s) => {
+    const key = s?.service || LEGACY[s?.refSlug]
+    if (!key || !SERVICES[key] || seen.has(key)) return out
+    seen.add(key)
+    out.push({ key, ...SERVICES[key], reason: s.reason })
+    return out
+  }, [])
 }
 
 // Rendered above the article body: direct answer + key takeaways.
@@ -31,7 +49,7 @@ export const BlogAnswer = ({ blog, dark }) => {
 // Rendered below the article body: FAQs, CTA, related reading, sources.
 export const BlogFooterExtras = ({ blog, dark }) => {
   const text = dark ? 'text-gray-300' : 'text-gray-700'
-  const services = (blog?.relatedServices || []).filter((s) => s?.slug && SERVICE_ROUTES[s.slug])
+  const services = resolveServices(blog?.relatedServices)
   const posts = (blog?.relatedBlogs || []).filter((b) => b?.slug && b?.blogTitle)
   return (
     <div className={text}>
@@ -60,7 +78,7 @@ export const BlogFooterExtras = ({ blog, dark }) => {
           <h2 className="text-xl font-bold mb-3">Related reading</h2>
           <ul className="space-y-2">
             {services.map((s) => (
-              <li key={s.slug}><Link className="underline text-[#FF5000]" href={SERVICE_ROUTES[s.slug]}>{s.name}</Link></li>
+              <li key={s.key}><Link className="underline text-[#FF5000]" href={s.href}>{s.name}</Link>{s.reason && <span> – {s.reason}</span>}</li>
             ))}
             {posts.map((b) => (
               <li key={b.slug}><Link className="underline text-[#FF5000]" href={`/blog/${b.slug}`}>{b.blogTitle}</Link></li>

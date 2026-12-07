@@ -11,8 +11,12 @@ import {
 } from "react-icons/bs"
 import { FaFacebook, FaLinkedin } from "react-icons/fa";
 import { RiTwitterXLine } from "react-icons/ri";
-import { urlFor } from '../lib/sanity';
-import { getCaseStudyBlogs, getRecentBlogs } from '../sanity/sanity-utils';
+import imageUrlBuilder from '@sanity/image-url';
+import clientConfig from '../sanity/config/client-config';
+// Lightweight builder from the plain public config. The full Sanity client (@sanity/client, rxjs, get-it)
+// is loaded on demand below and stays out of the shared bundle.
+const imageBuilder = imageUrlBuilder(clientConfig);
+const urlFor = (source) => imageBuilder.image(source);
 import WhatsAppButton from "./WhatsAppButton"
 
 const Footer = ({ caseStudies = [] }) => {
@@ -42,6 +46,7 @@ const Footer = ({ caseStudies = [] }) => {
         try {
           // Use Promise.race with timeout to prevent hanging
           const fetchPromise = (async () => {
+            let { getCaseStudyBlogs } = await import('../sanity/sanity-utils');
             let studies = await getCaseStudyBlogs(3); // Fetch blogs with "Case Studies" category
             return studies || [];
           })();
