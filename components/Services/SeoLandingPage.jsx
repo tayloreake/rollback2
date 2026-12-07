@@ -45,7 +45,11 @@ const SeoLandingPage = ({ page, gallery = [] }) => {
       name: page.name,
       serviceType: page.name,
       provider: company,
-      areaServed: page.area ? { '@type': 'Place', name: page.area } : { '@type': 'Country', name: 'Kenya' },
+      areaServed: [
+        ...(page.area ? [{ '@type': 'Place', name: page.area }] : []),
+        { '@type': 'Country', name: 'Kenya' },
+        { '@type': 'Place', name: 'Worldwide (international moves to and from any country)' },
+      ],
       url,
     },
     {
@@ -146,6 +150,19 @@ const SeoLandingPage = ({ page, gallery = [] }) => {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="my-10 rounded-xl border border-orange-200 bg-orange-50 p-6">
+          <h2 className="text-2xl font-bold mb-2">We move across Kenya and worldwide</h2>
+          <p className="text-gray-700">
+            Taylor Movers moves homes and offices in Nairobi, across the whole of Kenya, and internationally, to and
+            from any country worldwide. Tell us where you are moving from and to in the quote form.
+          </p>
+          <ul className="flex flex-wrap gap-4 mt-3">
+            <li><Link href="/services/long" className="underline text-[#FF5000]">Long-distance moves in Kenya</Link></li>
+            <li><Link href="/services/intl" className="underline text-[#FF5000]">International moves</Link></li>
+            <li><Link href="/movers" className="underline text-[#FF5000]">All areas we serve</Link></li>
+          </ul>
         </section>
 
         {gallery.length > 0 && (
