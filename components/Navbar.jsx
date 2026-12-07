@@ -33,6 +33,19 @@ const Navbar = () => {
         gtmTrackPhoneClick()
     }
 
+    // More services (template pages, same slugs as lib/seoPages/servicesA/B/C.js)
+    const moreServicesItems = [
+        { name: 'Apartment Moving', href: '/services/apartment-moving' },
+        { name: 'Student Moving', href: '/services/student-moving' },
+        { name: 'Packing Services', href: '/services/packing-services' },
+        { name: 'Furniture Assembly', href: '/services/furniture-assembly' },
+        { name: 'Same-Day Moving', href: '/services/same-day-moving' },
+        { name: 'Loading & Offloading', href: '/services/loading-and-offloading' },
+        { name: 'Safe & Vault Moving', href: '/services/safe-and-vault-moving' },
+        { name: 'Medical & Lab Equipment', href: '/services/medical-and-lab-equipment-moving' },
+        { name: 'Art & Antiques', href: '/services/art-and-antiques-moving' },
+    ]
+
     const mainServicesItems = [
         { name: 'Residential Moving', href: '/services/home' },
         { name: 'Office Relocation', href: '/services/office' },
@@ -188,7 +201,7 @@ const Navbar = () => {
                 
                 {servicesDropdownOpen && (
                     <div 
-                        className="absolute top-full left-0 mt-2 w-72 bg-white rounded-lg shadow-xl border border-gray-100 z-[70] animate-fade-in-down overflow-y-auto overscroll-contain"
+                        className="absolute top-full left-0 mt-2 w-[22rem] bg-white rounded-lg shadow-xl border border-gray-100 z-[70] animate-fade-in-down overflow-y-auto overscroll-contain"
                         style={{
                           maxHeight: 'calc(100vh - 250px)',
                           overflowY: 'auto',
@@ -223,6 +236,30 @@ const Navbar = () => {
                                     </div>
                                 ))}
                                 
+                                {/* More services */}
+                                <div className="border-t border-gray-100 mt-2 pt-2">
+                                    <p className="px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-400">More services</p>
+                                    <div className="grid grid-cols-2 gap-x-1">
+                                    {moreServicesItems.map((item) => (
+                                        <Link
+                                            key={item.href}
+                                            href={item.href}
+                                            className="block px-2 py-1.5 text-gray-700 hover:bg-gradient-to-r hover:from-[#FF5000]/10 hover:to-[#FF8A50]/10 hover:text-[#FF5000] transition-all duration-200 font-medium text-[13px] leading-tight rounded-md mb-1"
+                                            onClick={() => setServicesDropdownOpen(false)}
+                                        >
+                                            {item.name}
+                                        </Link>
+                                    ))}
+                                    </div>
+                                    <Link
+                                        href="/movers"
+                                        className="block px-3 py-2 text-[#FF5000] hover:bg-[#FF5000]/10 transition-all duration-200 font-semibold text-sm rounded-md mb-1"
+                                        onClick={() => setServicesDropdownOpen(false)}
+                                    >
+                                        📍 Areas we serve
+                                    </Link>
+                                </div>
+
                                 {/* Specialized Services */}
                                 <div className="border-t border-gray-100 mt-2 pt-2">
                                     <Link 
@@ -527,6 +564,28 @@ const Navbar = () => {
                                                     </div>
                                                 ))}
                                                 
+                                                {/* More services */}
+                                                <div className='border-t border-gray-100 mt-2 pt-2'>
+                                                    <p className='px-3 py-1 text-xs font-semibold uppercase tracking-wide text-gray-400'>More services</p>
+                                                    {moreServicesItems.map((item) => (
+                                                        <Link
+                                                            key={item.href}
+                                                            href={item.href}
+                                                            onClick={() => {setOpen(false); setMobileServicesOpen(false);}}
+                                                            className='block py-2.5 px-3 text-sm text-gray-600 hover:text-[#FF5000] hover:bg-gray-50 rounded-md transition-all duration-200'
+                                                        >
+                                                            {item.name}
+                                                        </Link>
+                                                    ))}
+                                                    <Link
+                                                        href='/movers'
+                                                        onClick={() => {setOpen(false); setMobileServicesOpen(false);}}
+                                                        className='block py-2.5 px-3 text-sm font-semibold text-[#FF5000] hover:bg-[#FF5000]/10 rounded-md transition-all duration-200'
+                                                    >
+                                                        📍 Areas we serve
+                                                    </Link>
+                                                </div>
+
                                                 {/* Specialized Services */}
                                                 <div className='border-t border-gray-100 mt-2 pt-2'>
                                                     <Link 
