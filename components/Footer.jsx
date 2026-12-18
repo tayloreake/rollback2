@@ -318,23 +318,15 @@ const Footer = ({ caseStudies = [] }) => {
         <div className="container w-full py-8 border-t border-gray-200 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between">
             <div className="flex flex-col items-center md:items-start mb-6 md:mb-0 animate-fade-in-left">
-              {!logoImage ?
-                <Image
-                  width={200}
-                  height={80}
-                  className='object-contain w-[180px] md:w-[280px] hover-scale transition-all duration-300'
-                  src={`/assets/General/logo.png?cb=${timestamp}`} 
-                  alt='Taylor Movers Logo' 
-                />
-                :
-                <Image
-                  src={urlFor(logoImage?.image)?.url()}
-                  alt={logoImage?.alt}
-                  width={200}
-                  height={80}
-                  className='object-contain w-[180px] md:w-[280px] hover-scale transition-all duration-300'
-                />
-              }
+              {/* The footer sits on a white background. The CMS footerLogo asset is the
+                  white-on-dark variant ("taylor" renders white), so always use the full-colour logo. */}
+              <Image
+                width={200}
+                height={80}
+                className='object-contain w-[180px] md:w-[280px] hover-scale transition-all duration-300'
+                src={`/assets/General/logo.png?cb=${timestamp}`}
+                alt='Taylor Movers Logo'
+              />
               <p className="mt-4 text-lg font-semibold text-[#FF5000]">
                 Experience delightful moving!
               </p>
