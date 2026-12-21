@@ -1,0 +1,87 @@
+// Server-only writer for the Zoho Creator "Client Feedback (Client facing)" form.
+// Creator app: taylorsolutions / operations-apps / Client_Feedback_Client_facing.
+// Env: ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, ZOHO_CREATOR_REFRESH_TOKEN (needs scope
+// ZohoCreator.form.CREATE; the CRM refresh token does NOT carry it), optional ZOHO_DC.
+// Failures are returned, never thrown. Success needs Creator code 3000 + a record ID.
+
+const DC = {
+  com: { accounts: "https://accounts.zoho.com", api: "https://www.zohoapis.com" },
+  eu: { accounts: "https://accounts.zoho.eu", api: "https://www.zohoapis.eu" },
+  in: { accounts: "https://accounts.zoho.in", api: "https://www.zohoapis.in" },
+}
+const base = () => DC[process.env.ZOHO_DC] || DC.com
+
+export const CREATOR_FEEDBACK = {
+  owner: "taylorsolutions",
+  app: "operations-apps",
+  form: "Client_Feedback_Client_facing",
+}
+
+// Choice values and link names are copied verbatim from the live form metadata.
+export const SATISFACTION_CHOICES = ["Very satisfied", "Satisfied", "Neutral", "Unsatisfied", "Very Unsatisfied"]
+export const REFERRAL_CHOICES = Array.from({ length: 10 }, (_, i) => String(i + 1))
+export const COMMENT_MAX = 2000
+
+export const creatorConfigured = () =>
+  Boolean(process.env.ZOHO_CLIENT_ID && process.env.ZOHO_CLIENT_SECRET && process.env.ZOHO_CREATOR_REFRESH_TOKEN)
+
+export function validateFeedback(input = {}) {
+  const satisfaction = String(input.satisfaction ?? "")
+  const referral = String(input.referral ?? "")
+  const comment = String(input.comment ?? "").trim()
+  if (!SATISFACTION_CHOICES.includes(satisfaction)) return { ok: false, error: "Please tell us how satisfied you were" }
+  if (!REFERRAL_CHOICES.includes(referral)) return { ok: false, error: "Please choose how likely you are to refer us (1-10)" }
+  if (comment.length > COMMENT_MAX) return { ok: false, error: `Comment must be ${COMMENT_MAX} characters or fewer` }
+  if (/https?:|www\./i.test(comment)) return { ok: false, error: "Links are not allowed in comments" }
+  return { ok: true, value: { satisfaction, referral, comment } }
+}
+
+export function buildCreatorRecord({ satisfaction, referral, comment }) {
+  const data = {
+    How_would_you_rate_our_service: satisfaction,
+    How_likely_are_you_to_refer_us_to_your_frienfds: referral,
+  }
+  if (comment) data.Any_comment_to_help_us_improve_your_experience = comment
+  return { data }
+}
+
+let cachedToken = null
+let cachedExp = 0
+
+async function getCreatorToken() {
+  if (cachedToken && Date.now() < cachedExp) return cachedToken
+  const params = new URLSearchParams({
+    refresh_token: process.env.ZOHO_CREATOR_REFRESH_TOKEN,
+    client_id: process.env.ZOHO_CLIENT_ID,
+    client_secret: process.env.ZOHO_CLIENT_SECRET,
+    grant_type: "refresh_token",
+  })
+  const r = await fetch(`${base().accounts}/oauth/v2/token?${params.toString()}`, { method: "POST" })
+  const j = await r.json()
+  if (!j?.access_token) throw new Error("Creator token refresh failed")
+  cachedToken = j.access_token
+  cachedExp = Date.now() + 50 * 60 * 1000
+  return cachedToken
+}
+
+export async function submitFeedbackToCreator(value) {
+  if (!creatorConfigured()) {
+    console.error("[zoho-creator] feedback NOT written: missing ZOHO_CLIENT_ID / ZOHO_CLIENT_SECRET / ZOHO_CREATOR_REFRESH_TOKEN")
+    return { ok: false, error: "not_configured" }
+  }
+  try {
+    const token = await getCreatorToken()
+    const { owner, app, form } = CREATOR_FEEDBACK
+    const r = await fetch(`${base().api}/creator/v2.1/data/${owner}/${app}/form/${form}`, {
+      method: "POST",
+      headers: { Authorization: `Zoho-oauthtoken ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(buildCreatorRecord(value)),
+    })
+    const j = await r.json().catch(() => ({}))
+    const id = j?.data?.ID
+    if (r.ok && j?.code === 3000 && id) return { ok: true, id: String(id) }
+    return { ok: false, error: `creator_${j?.code ?? r.status}`, detail: j?.message || j?.error }
+  } catch (e) {
+    return { ok: false, error: e?.message || "creator_request_failed" }
+  }
+}

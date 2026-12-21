@@ -48,8 +48,8 @@ const Feedback = () => {
             We Value Your Feedback
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Your experience matters to us. Please take a few minutes to share your thoughts 
-            about our moving services. Your feedback helps us improve and serve you better.
+            Your experience matters to us. It takes under a minute: two quick questions and an optional comment 
+            about our moving service. Your feedback helps us improve and serve you better.
           </p>
         </div>
 
