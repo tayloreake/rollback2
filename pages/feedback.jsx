@@ -1,10 +1,15 @@
 import React from "react"
+import { useRouter } from "next/router"
 import Head from "next/head"
 import FeedbackForm from "../components/Contacts/FeedbackForm"
 import Jumbotron from "../components/jumbotron"
 import getPageMetadata from "../SEO/seo"
 
 const Feedback = () => {
+  const router = useRouter()
+  const rawToken = router.query?.token
+  const token = typeof rawToken === "string" ? rawToken.trim() : ""
+  const ready = router.isReady
   // Get SEO metadata
   const seoData = getPageMetadata("feedback", {
     customTitle: 'Customer Feedback - Taylor Movers Kenya | Share Your Experience',
@@ -55,7 +60,17 @@ const Feedback = () => {
 
         <div className="max-w-4xl mx-auto">
           <div className="bg-white rounded-2xl shadow-xl py-8 px-6">
-            <FeedbackForm />
+            {!ready ? null : token ? (
+              <FeedbackForm token={token} />
+            ) : (
+              <div className="text-center py-6">
+                <h2 className="text-2xl font-bold text-[#FF5000] mb-3">Use your personal feedback link</h2>
+                <p className="text-gray-600 max-w-xl mx-auto">
+                  We send each client a personal feedback link after their move so your answers reach the right team.
+                  Open that link to share your feedback. If you cannot find it, contact us and we will resend it.
+                </p>
+              </div>
+            )}
           </div>
         </div>
 

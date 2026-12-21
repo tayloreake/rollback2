@@ -25,7 +25,13 @@ export const COMMENT_MAX = 2000
 export const creatorConfigured = () =>
   Boolean(process.env.ZOHO_CREATOR_CLIENT_ID && process.env.ZOHO_CREATOR_CLIENT_SECRET && process.env.ZOHO_CREATOR_REFRESH_TOKEN)
 
+// The Creator form workflow rejects any submission without the per-job token
+// ("Invalid feedback link"), so the token is mandatory and shape-checked here.
+export const TOKEN_RE = /^[a-f0-9]{64}$/i
+
 export function validateFeedback(input = {}) {
+  const token = String(input.token ?? "").trim()
+  if (!TOKEN_RE.test(token)) return { ok: false, error: "This feedback link is invalid or incomplete. Please use the link we sent you." }
   const satisfaction = String(input.satisfaction ?? "")
   const referral = String(input.referral ?? "")
   const comment = String(input.comment ?? "").trim()
@@ -33,11 +39,12 @@ export function validateFeedback(input = {}) {
   if (!REFERRAL_CHOICES.includes(referral)) return { ok: false, error: "Please choose how likely you are to refer us (1-10)" }
   if (comment.length > COMMENT_MAX) return { ok: false, error: `Comment must be ${COMMENT_MAX} characters or fewer` }
   if (/https?:|www\./i.test(comment)) return { ok: false, error: "Links are not allowed in comments" }
-  return { ok: true, value: { satisfaction, referral, comment } }
+  return { ok: true, value: { satisfaction, referral, comment, token } }
 }
 
-export function buildCreatorRecord({ satisfaction, referral, comment }) {
+export function buildCreatorRecord({ satisfaction, referral, comment, token }) {
   const data = {
+    Feedback_token: token,
     How_would_you_rate_our_service: satisfaction,
     How_likely_are_you_to_refer_us_to_your_frienfds: referral,
   }
@@ -83,6 +90,7 @@ export async function submitFeedbackToCreator(value) {
     const row = Array.isArray(j?.result) ? j.result[0] : j
     const id = row?.data?.ID
     if (r.ok && (row?.code ?? j?.code) === 3000 && id) return { ok: true, id: String(id) }
+    if (/invalid feedback link/i.test(JSON.stringify(j))) return { ok: false, error: "invalid_link" }
     return { ok: false, error: `creator_http${r.status}_code${j?.code ?? "none"}`, detail: JSON.stringify(j).slice(0, 300) }
   } catch (e) {
     return { ok: false, error: e?.message || "creator_request_failed" }
