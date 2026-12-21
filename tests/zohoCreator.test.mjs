@@ -1,8 +1,8 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 
-process.env.ZOHO_CLIENT_ID = "id"
-process.env.ZOHO_CLIENT_SECRET = "secret"
+process.env.ZOHO_CREATOR_CLIENT_ID = "id"
+process.env.ZOHO_CREATOR_CLIENT_SECRET = "secret"
 process.env.ZOHO_CREATOR_REFRESH_TOKEN = "refresh"
 process.env.ZOHO_DC = "com"
 

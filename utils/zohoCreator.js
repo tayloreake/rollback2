@@ -1,7 +1,7 @@
 // Server-only writer for the Zoho Creator "Client Feedback (Client facing)" form.
 // Creator app: taylorsolutions / operations-apps / Client_Feedback_Client_facing.
-// Env: ZOHO_CLIENT_ID, ZOHO_CLIENT_SECRET, ZOHO_CREATOR_REFRESH_TOKEN (needs scope
-// ZohoCreator.form.CREATE; the CRM refresh token does NOT carry it), optional ZOHO_DC.
+// Env: ZOHO_CREATOR_CLIENT_ID, ZOHO_CREATOR_CLIENT_SECRET, ZOHO_CREATOR_REFRESH_TOKEN
+// (Self Client, scope ZohoCreator.form.CREATE; the CRM client/token do NOT carry it), optional ZOHO_DC.
 // Failures are returned, never thrown. Success needs Creator code 3000 + a record ID.
 
 const DC = {
@@ -23,7 +23,7 @@ export const REFERRAL_CHOICES = Array.from({ length: 10 }, (_, i) => String(i + 
 export const COMMENT_MAX = 2000
 
 export const creatorConfigured = () =>
-  Boolean(process.env.ZOHO_CLIENT_ID && process.env.ZOHO_CLIENT_SECRET && process.env.ZOHO_CREATOR_REFRESH_TOKEN)
+  Boolean(process.env.ZOHO_CREATOR_CLIENT_ID && process.env.ZOHO_CREATOR_CLIENT_SECRET && process.env.ZOHO_CREATOR_REFRESH_TOKEN)
 
 export function validateFeedback(input = {}) {
   const satisfaction = String(input.satisfaction ?? "")
@@ -52,8 +52,8 @@ async function getCreatorToken() {
   if (cachedToken && Date.now() < cachedExp) return cachedToken
   const params = new URLSearchParams({
     refresh_token: process.env.ZOHO_CREATOR_REFRESH_TOKEN,
-    client_id: process.env.ZOHO_CLIENT_ID,
-    client_secret: process.env.ZOHO_CLIENT_SECRET,
+    client_id: process.env.ZOHO_CREATOR_CLIENT_ID,
+    client_secret: process.env.ZOHO_CREATOR_CLIENT_SECRET,
     grant_type: "refresh_token",
   })
   const r = await fetch(`${base().accounts}/oauth/v2/token?${params.toString()}`, { method: "POST" })
@@ -66,7 +66,7 @@ async function getCreatorToken() {
 
 export async function submitFeedbackToCreator(value) {
   if (!creatorConfigured()) {
-    console.error("[zoho-creator] feedback NOT written: missing ZOHO_CLIENT_ID / ZOHO_CLIENT_SECRET / ZOHO_CREATOR_REFRESH_TOKEN")
+    console.error("[zoho-creator] feedback NOT written: missing ZOHO_CREATOR_CLIENT_ID / ZOHO_CREATOR_CLIENT_SECRET / ZOHO_CREATOR_REFRESH_TOKEN")
     return { ok: false, error: "not_configured" }
   }
   try {
