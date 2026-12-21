@@ -41,6 +41,8 @@ export default async function handler(req, res) {
         `Satisfaction: ${v.value.satisfaction}`,
         `Referral likelihood (1-10): ${v.value.referral}`,
         `Comment: ${v.value.comment || "-"}`,
+        "",
+        `Reason: ${result.error || "unknown"} ${result.detail || ""}`.slice(0, 400),
       ].join("\n"),
       {},
       { to: ["marykc@taylorea.com", "stephaniem@taylorea.com"], subject: "Client feedback (Creator write failed)" }

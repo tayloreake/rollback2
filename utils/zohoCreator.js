@@ -78,9 +78,12 @@ export async function submitFeedbackToCreator(value) {
       body: JSON.stringify(buildCreatorRecord(value)),
     })
     const j = await r.json().catch(() => ({}))
-    const id = j?.data?.ID
-    if (r.ok && j?.code === 3000 && id) return { ok: true, id: String(id) }
-    return { ok: false, error: `creator_${j?.code ?? r.status}`, detail: j?.message || j?.error }
+    // Creator v2.1 answers a single record as {code, data:{ID}} and a batch as
+    // {code, result:[{code, data:{ID}}]}; accept both, but require a record ID.
+    const row = Array.isArray(j?.result) ? j.result[0] : j
+    const id = row?.data?.ID
+    if (r.ok && (row?.code ?? j?.code) === 3000 && id) return { ok: true, id: String(id) }
+    return { ok: false, error: `creator_http${r.status}_code${j?.code ?? "none"}`, detail: JSON.stringify(j).slice(0, 300) }
   } catch (e) {
     return { ok: false, error: e?.message || "creator_request_failed" }
   }
