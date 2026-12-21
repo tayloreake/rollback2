@@ -88,3 +88,16 @@ export async function submitFeedbackToCreator(value) {
     return { ok: false, error: e?.message || "creator_request_failed" }
   }
 }
+
+// Start the OAuth refresh early (parallel with reCAPTCHA) so a cold function
+// does not pay for it after verification. Never throws.
+export function warmCreatorToken() {
+  if (!creatorConfigured()) return Promise.resolve(false)
+  return getCreatorToken().then(() => true, () => false)
+}
+
+// Read-only deployment probe: env present and a token can be minted. Writes nothing.
+export async function creatorHealth() {
+  if (!creatorConfigured()) return { configured: false, token: false }
+  return { configured: true, token: await warmCreatorToken() }
+}

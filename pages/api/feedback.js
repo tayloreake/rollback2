@@ -4,7 +4,7 @@
 import { rateLimiter } from "./middleware/rateLimiter";
 import { verifyRecaptcha, sendSalesEmail } from "../../utils/leadNotify";
 import { recaptchaVerdict, captchaOptions, botSignals } from "../../utils/spamGuard";
-import { validateFeedback, submitFeedbackToCreator } from "../../utils/zohoCreator";
+import { validateFeedback, submitFeedbackToCreator, warmCreatorToken } from "../../utils/zohoCreator";
 
 const limiter = rateLimiter({ windowMs: 15 * 60 * 1000, max: 5 });
 
@@ -19,7 +19,8 @@ export default async function handler(req, res) {
     if (!body.recaptchaToken) {
       return res.status(400).json({ success: false, message: "reCAPTCHA token is required" });
     }
-    const verdict = recaptchaVerdict(await verifyRecaptcha(body.recaptchaToken), captchaOptions());
+    const [captcha] = await Promise.all([verifyRecaptcha(body.recaptchaToken), warmCreatorToken()]);
+    const verdict = recaptchaVerdict(captcha, captchaOptions());
     if (!verdict.ok) {
       console.warn(`Feedback blocked (${verdict.reason})`);
       return res.status(400).json({ success: false, message: "reCAPTCHA verification failed" });
@@ -47,7 +48,7 @@ export default async function handler(req, res) {
       {},
       { to: ["marykc@taylorea.com", "stephaniem@taylorea.com"], subject: "Client feedback (Creator write failed)" }
     );
-    if (mail.ok) return res.status(200).json({ success: true, zoho: "pending" });
+    if (mail.ok) return res.status(200).json({ success: true, zoho: "pending", zohoError: result.error });
     return res.status(502).json({ success: false, message: "We could not save your feedback. Please try again." });
   } catch (error) {
     if (error?.message === "Too many requests") {
