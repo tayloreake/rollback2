@@ -1,4 +1,5 @@
 import { zohoHealth } from "../../utils/zoho"
+import { creatorHealth } from "../../utils/zohoCreator"
 
 // Read-only deployment check: does the running environment have the Zoho
 // credentials, can it mint a token, and can it read the Leads module?
@@ -17,8 +18,10 @@ export default async function handler(req, res) {
 
   res.setHeader("Cache-Control", "no-store, max-age=0")
   const result = await zohoHealth()
+  const creator = await creatorHealth()
   return res.status(result.ok ? 200 : 503).json({
     ...result,
+    creator,
     checkedAt: new Date().toISOString(),
   })
 }
