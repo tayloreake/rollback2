@@ -6,7 +6,7 @@ import ReCAPTCHA from "../SafeRecaptcha"
 const SATISFACTION = ["Very satisfied", "Satisfied", "Neutral", "Unsatisfied", "Very Unsatisfied"]
 const REFERRAL = Array.from({ length: 10 }, (_, i) => String(i + 1))
 
-const FeedbackForm = () => {
+const FeedbackForm = ({ token }) => {
   const [satisfaction, setSatisfaction] = useState("")
   const [referral, setReferral] = useState("")
   const [comment, setComment] = useState("")
@@ -32,7 +32,7 @@ const FeedbackForm = () => {
       const resp = await fetch("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ satisfaction, referral, comment: comment.trim(), recaptchaToken: token, ...getBotFields() }),
+        body: JSON.stringify({ token, satisfaction, referral, comment: comment.trim(), recaptchaToken: token, ...getBotFields() }),
       })
       const data = await resp.json().catch(() => ({}))
       if (!resp.ok || !data.success) throw new Error(data?.message || "Failed to submit feedback")

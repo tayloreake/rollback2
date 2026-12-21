@@ -21,17 +21,17 @@ const stub = (creatorReply) => {
 }
 
 test("validates against the live form choices", () => {
-  assert.equal(validateFeedback({ satisfaction: "Great", referral: "5" }).ok, false)
-  assert.equal(validateFeedback({ satisfaction: "Neutral", referral: "11" }).ok, false)
-  assert.equal(validateFeedback({ satisfaction: "Neutral", referral: "0" }).ok, false)
-  assert.equal(validateFeedback({ satisfaction: "Neutral", referral: "7", comment: "see http://x.co" }).ok, false)
-  const ok = validateFeedback({ satisfaction: "Very Unsatisfied", referral: 10, comment: " fine " })
-  assert.deepEqual(ok.value, { satisfaction: "Very Unsatisfied", referral: "10", comment: "fine" })
+  assert.equal(validateFeedback({ token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", satisfaction: "Great", referral: "5" }).ok, false)
+  assert.equal(validateFeedback({ token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", satisfaction: "Neutral", referral: "11" }).ok, false)
+  assert.equal(validateFeedback({ token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", satisfaction: "Neutral", referral: "0" }).ok, false)
+  assert.equal(validateFeedback({ token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", satisfaction: "Neutral", referral: "7", comment: "see http://x.co" }).ok, false)
+  const ok = validateFeedback({ token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", satisfaction: "Very Unsatisfied", referral: 10, comment: " fine " })
+  assert.deepEqual(ok.value, { satisfaction: "Very Unsatisfied", referral: "10", comment: "fine", token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" })
 })
 
 test("record uses exact Creator link names; blank comment omitted", () => {
-  const rec = buildCreatorRecord({ satisfaction: "Satisfied", referral: "8", comment: "" })
-  assert.deepEqual(rec, { data: { How_would_you_rate_our_service: "Satisfied", How_likely_are_you_to_refer_us_to_your_frienfds: "8" } })
+  const rec = buildCreatorRecord({ satisfaction: "Satisfied", referral: "8", comment: "", token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" })
+  assert.deepEqual(rec, { data: { Feedback_token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", How_would_you_rate_our_service: "Satisfied", How_likely_are_you_to_refer_us_to_your_frienfds: "8" } })
   const withC = buildCreatorRecord({ satisfaction: "Satisfied", referral: "8", comment: "ok" })
   assert.equal(withC.data.Any_comment_to_help_us_improve_your_experience, "ok")
 })
@@ -54,4 +54,18 @@ test("HTTP 200 without code 3000/ID is a failure", async () => {
 test("accepts the batch-shaped response too", async () => {
   stub(json(200, { code: 3000, result: [{ code: 3000, data: { ID: "9" } }] }))
   assert.deepEqual(await submitFeedbackToCreator({ satisfaction: "Satisfied", referral: "8", comment: "" }), { ok: true, id: "9" })
+})
+
+test("token is mandatory and shape-checked", () => {
+  const base = { satisfaction: "Neutral", referral: "5" }
+  assert.equal(validateFeedback(base).ok, false)
+  assert.equal(validateFeedback({ ...base, token: "short" }).ok, false)
+  assert.equal(validateFeedback({ ...base, token: "z".repeat(64) }).ok, false)
+})
+
+test("Creator 'Invalid feedback link' maps to invalid_link", async () => {
+  stub(json(200, { code: 3001, error: [{ task: "alert", alert_message: ["Invalid feedback link. Please contact us for assistance."] }] }))
+  const r = await submitFeedbackToCreator({ satisfaction: "Satisfied", referral: "8", comment: "", token: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" })
+  assert.deepEqual(r, { ok: false, error: "invalid_link" })
+  assert.equal(calls[0].body.data.Feedback_token, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
 })

@@ -33,12 +33,16 @@ export default async function handler(req, res) {
 
     const result = await submitFeedbackToCreator(v.value);
     if (result.ok) return res.status(200).json({ success: true });
+    if (result.error === "invalid_link") {
+      return res.status(400).json({ success: false, message: "This feedback link is invalid or has already been used. Please contact us if you need a new one." });
+    }
 
     console.error("Creator feedback write failed:", result.error, result.detail || "");
     const mail = await sendSalesEmail(
       [
         "Client feedback (Zoho Creator write FAILED, please enter manually)",
         "",
+        `Feedback token: ${v.value.token}`,
         `Satisfaction: ${v.value.satisfaction}`,
         `Referral likelihood (1-10): ${v.value.referral}`,
         `Comment: ${v.value.comment || "-"}`,
