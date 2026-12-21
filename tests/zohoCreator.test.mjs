@@ -50,3 +50,8 @@ test("HTTP 200 without code 3000/ID is a failure", async () => {
   stub(json(200, { code: 3000, data: {} }))
   assert.equal((await submitFeedbackToCreator({ satisfaction: "Satisfied", referral: "8", comment: "" })).ok, false)
 })
+
+test("accepts the batch-shaped response too", async () => {
+  stub(json(200, { code: 3000, result: [{ code: 3000, data: { ID: "9" } }] }))
+  assert.deepEqual(await submitFeedbackToCreator({ satisfaction: "Satisfied", referral: "8", comment: "" }), { ok: true, id: "9" })
+})
