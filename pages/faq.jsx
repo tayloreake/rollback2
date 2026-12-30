@@ -35,7 +35,7 @@ const FAQ = ({ faqs }) => {
     {
       id: 4,
       question: "What insurance applies to my move?",
-      answer: "Cover depends on the type of move. Ask for the policy terms in writing with your quote, including exclusions and how to make a claim."
+      answer: "Your goods are insured while they are in transit. If you have delicate items that need more protection, ask us about extra cover. We can share the policy terms, including exclusions and how to claim, with your quote."
     },
     {
       id: 5,
