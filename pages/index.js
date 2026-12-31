@@ -230,7 +230,7 @@ export default function Home({ landingPage, reviews, clients, clientCategories, 
           clientCount={MOVES_COMPLETED}
           stats={[
             { icon: <FaUsers />, number: MOVES_COMPLETED, label: "successful moves", suffix: "+" },
-            { icon: <FaGlobe />, number: DESTINATION_COUNTRIES, label: "Destination countries (completed moves)", suffix: "+" },
+            { icon: <FaGlobe />, number: DESTINATION_COUNTRIES, label: "Destination countries", suffix: "+" },
             { icon: <FaCalendar />, number: yearsInBusiness(), label: "Years - Established in 2008", suffix: "+" },
             { icon: <FaStar />, number: GOOGLE_RATING, label: `Google rating from ${GOOGLE_REVIEW_COUNT.toLocaleString('en-US')} reviews`, suffix: "/5" }
           ]}
