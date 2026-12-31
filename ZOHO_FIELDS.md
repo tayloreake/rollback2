@@ -21,6 +21,7 @@ Attribution (T7) — create if missing:
 - Ad_Network (text)
 - Ad_Account_Name (text)
 - Platform (text/picklist)
+- Latest Source (single line text; most recent channel, refreshes when an existing lead enquires again)
 - Keyword (text)
 - Form_Name (text)
 - Form_ID (text)

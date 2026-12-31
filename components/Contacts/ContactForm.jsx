@@ -102,6 +102,14 @@ const ContactForm = () => {
         }
 
         if (emailOk) {
+            // T6/T7 — lead push with campaign attribution (GTM → GA4/Ads).
+            // Only after the message was accepted, so failed sends are not
+            // counted as leads or ad conversions.
+            gtmPushLead({
+                formId: "contact",
+                referral: "",
+                attribution: formAtt,
+            })
             setFname("")
             setLname("")
             setEmail("")
@@ -130,12 +138,6 @@ const ContactForm = () => {
         if (!fname || !lname || !email || !number || !message)
             return toast.error("Please fill in all fields correctly")
         if (isValidPhoneNumber(number)) {
-            // T6/T7 — lead push with campaign attribution (GTM → GA4/Ads)
-            gtmPushLead({
-                formId: "contact",
-                referral: "",
-                attribution: getFormAttribution(),
-            })
             // Phone number is valid, proceed with form submission
             handleSendSMS()
         } else {

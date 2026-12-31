@@ -4,6 +4,9 @@
 // produced it (audit §1 P1, playbook T7).
 
 const COOKIE = "tm_attr"
+// Most recent non-direct visit. Kept apart from tm_attr so the original source
+// is never overwritten.
+const LATEST_COOKIE = "tm_latest"
 const DAYS = 90
 
 // Fields rendered as hidden inputs on website forms. The server payload is
@@ -44,7 +47,7 @@ export const ATTRIBUTION_KEYS = [
   "referrer",
 ]
 
-const COMPUTED_KEYS = new Set(["landing_page", "referrer", "platform", "first_seen", "siq_visitor_id"])
+const COMPUTED_KEYS = new Set(["landing_page", "referrer", "platform", "first_seen", "siq_visitor_id", "latest_source"])
 
 // Every URL parameter persisted on first touch. Google Ads ValueTrack
 // (campaign_id/ad_id/keyword/…), Meta dynamic params and each ad platform's
@@ -81,9 +84,9 @@ const currentParams = () => {
   return out
 }
 
-const readStored = () => {
+const readStored = (name = COOKIE) => {
   try {
-    const raw = readCookie(COOKIE)
+    const raw = readCookie(name)
     const parsed = raw ? JSON.parse(raw) : null
     return parsed && typeof parsed === "object" ? parsed : {}
   } catch { return {} }
@@ -111,6 +114,13 @@ export const initAttribution = () => {
       attr[k] = existing[k] || incoming[k] || ""
     }
     writeCookie(COOKIE, JSON.stringify(attr))
+
+    // Latest source: this visit judged on its own. A direct visit does not
+    // replace the last known channel.
+    const latest = derivePlatform(incoming)
+    if (latest !== "Direct") {
+      writeCookie(LATEST_COOKIE, JSON.stringify({ source: latest, at: incoming.first_seen }))
+    }
   } catch { /* no-op */ }
 }
 
@@ -147,6 +157,10 @@ export const getFormAttribution = () => {
   for (const k of Object.keys(url)) out[k] = stored[k] || url[k] || ""
   // Always derive from the merged first-touch + current URL values.
   out.platform = derivePlatform(out)
+  // Cookie blocked or not yet written: use this page's own link, then the
+  // original source.
+  const now = derivePlatform(url)
+  out.latest_source = readStored(LATEST_COOKIE).source || (now !== "Direct" ? now : out.platform)
   return out
 }
 
@@ -170,17 +184,24 @@ export function derivePlatform(attribution = {}) {
   const hasGoogleClick = Boolean(
     attribution.gclid || attribution.gbraid || attribution.wbraid || attribution.dclid
   )
+  // Meta adds fbclid to ordinary post and bio links as well as ads, so it shows
+  // the visitor came from Meta but never that the click was paid for.
   const hasFbClick = Boolean(attribution.fbclid)
+  const isInstagram = src.includes("instagram") || src === "ig" || /(^|\.)instagram\.com$/.test(refHost)
+  const isFacebook = src.includes("facebook") || src.includes("meta") || src === "fb"
   const hasMsClick = Boolean(attribution.msclkid)
   const hasTtClick = Boolean(attribution.ttclid)
   const hasTwClick = Boolean(attribution.twclid)
   const hasLiClick = Boolean(attribution.li_fat_id)
   const paid = PAID_MEDIUM.test(med)
+  // A stated medium decides; ad ids only count when the link names no medium.
+  const metaPaid = med
+    ? paid
+    : Boolean(attribution.campaign_id || attribution.adset_id || attribution.ad_id)
   const hasGoogleAdParam = Boolean(attribution.campaign_id || attribution.ad_id || attribution.adgroup_id)
 
   // Explicit paid click ids are the strongest signal.
   if (hasGoogleClick) return "Google Ads"
-  if (hasFbClick) return src.includes("instagram") ? "Instagram Ads" : "Facebook Ads"
   if (hasMsClick) return "Microsoft Ads"
   if (hasTtClick) return "TikTok Ads"
   if (hasTwClick) return "X Ads"
@@ -189,12 +210,8 @@ export function derivePlatform(attribution = {}) {
   if (src.includes("google") || src.includes("adwords")) {
     return paid || hasGoogleAdParam ? "Google Ads" : "Google Organic"
   }
-  if (src.includes("facebook") || src.includes("meta")) {
-    return paid ? "Facebook Ads" : "Facebook Organic"
-  }
-  if (src.includes("instagram")) {
-    return paid ? "Instagram Ads" : "Instagram Organic"
-  }
+  if (isFacebook) return metaPaid ? "Facebook Ads" : "Facebook Organic"
+  if (src.includes("instagram") || src === "ig") return metaPaid ? "Instagram Ads" : "Instagram Organic"
   if (src.includes("bing") || src.includes("microsoft")) {
     return paid ? "Microsoft Ads" : "Bing Organic"
   }
@@ -205,6 +222,11 @@ export function derivePlatform(attribution = {}) {
   if (src.includes("gbp") || src.includes("google business") || src.includes("google_business")) return "Google Business Profile"
   if (src.includes("email") || med === "email") return "Email"
   if (src.includes("referral") || med === "referral") return "Referral"
+
+  if (hasFbClick) {
+    if (isInstagram) return metaPaid ? "Instagram Ads" : "Instagram Organic"
+    return metaPaid ? "Facebook Ads" : "Facebook Organic"
+  }
 
   // No usable UTM: fall back to the referrer host.
   if (refHost && !refHost.endsWith("taylorea.com")) {

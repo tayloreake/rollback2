@@ -117,6 +117,7 @@ const ATTRIBUTION_FIELDS = [
   "Ad_Network",
   "Ad_Account_Name",
   "Platform",
+  "Latest_Source",
   "Keyword",
   "Form_Name",
   "Form_ID",
@@ -141,6 +142,7 @@ const CORE_FIELDS = new Set(["First_Name", "Last_Name", "Name", "Email", "Phone"
 // and Google_Click_ID until last because Google Ads attribution depends on them.
 const SACRIFICE_ORDER = [
   "Description",
+  "Latest_Source",
   // Lead_Source is the coarse channel; Platform carries the granular source
   // (Google Ads vs Google Organic vs Facebook Organic). If Zoho rejects a new
   // picklist value, drop the coarse field first so the granular one survives.
@@ -321,6 +323,9 @@ export const attributionRecord = (attribution = {}, rawReferral = "", form = {})
     // carries the granular source (including organic/direct/referral).
     Ad_Account_Name: clean(/(^| )Ads$/.test(platform) ? platform : "", 255),
     Platform: clean(platform, 255),
+    // Most recent channel. Not a first-touch field, so it refreshes when an
+    // existing lead enquires again while the original source stays put.
+    Latest_Source: clean(attribution.latest_source || platform, 100),
     Keyword: clean(attribution.keyword || attribution.utm_term, 250),
     // Which form produced the lead and where it was submitted.
     Form_Name: clean(form.name, 255),

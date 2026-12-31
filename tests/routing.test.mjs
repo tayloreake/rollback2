@@ -85,3 +85,23 @@ for (const [source, platform] of [["whatsapp", "WhatsApp"], ["instagram", "Insta
     assert.equal(leadWrites[0].Campaign_ID, campaign)
   })
 }
+
+test("a returning quote updates Latest_Source and leaves the original source alone", async () => {
+  const bodies = []
+  const orig = globalThis.fetch
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url)
+    if (u.includes("/Leads/search")) return { ok: true, status: 200, text: async () => JSON.stringify({ data: [{ id: "L9" }] }) }
+    if (init.body && !u.includes("/oauth/")) bodies.push(JSON.parse(init.body))
+    return orig(url, init)
+  }
+  await syncQuoteToZoho(
+    { firstName: "A", lastName: "Kamau", email: "a@x.com", phoneNumber: "+254700000001" },
+    { utm_source: "instagram", utm_medium: "social", latest_source: "Facebook Ads" }
+  )
+  globalThis.fetch = orig
+  const lead = bodies[0].data[0]
+  assert.equal(lead.id, "L9")
+  assert.equal(lead.Latest_Source, "Facebook Ads")
+  for (const k of ["Lead_Source", "Platform", "UTM_Source", "UTM_Content"]) assert.equal(k in lead, false, k)
+})
